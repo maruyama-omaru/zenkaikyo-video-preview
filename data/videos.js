@@ -1,0 +1,122 @@
+/* 動画で学ぼう！法定研修 ― 動画と研修項目のデータ（このファイルだけ直せば、ページの数字・一覧・絞り込みが変わる）
+
+   ■ 研修項目（topics）
+     req … サービスごとの区分。出典は国の資料（2026-12-19 に原本で確認）。
+       "◎" 義務 … 厚生労働省令（各サービスの「人員、設備及び運営に関する基準」）と解釈通知で、研修の実施が決まっているもの。
+                  虐待防止・感染症・BCP は全サービス／身体的拘束等は GH・特定施設・施設3種／事故防止は施設3種。
+                  回数（解釈通知）：訪問・通所は年1回以上（虐待防止は新規採用時にも必ず）、GH・特定施設・施設3種は年2回以上＋新規採用時。
+                  例：居宅基準 第37条の2、解釈通知の改正通知（令和3年 www.mhlw.go.jp/content/12404000/000772386.pdf ほか）
+       "○" 情報公表 … 厚生労働省「『介護サービス情報の公表』制度の施行について」別添2「運営情報調査票」（令和8年度版。
+                  介護保険最新情報 Vol.1535・令和8年8月14日。www.mhlw.go.jp/content/12300000/001738996.zip）で、
+                  「〇〇に関する研修の実施記録がある」と確認・公表される項目（◎のものを除く）。
+     plan … 令和9年度から研修を義務にする案が出ているサービスに "案"（介護保険最新情報 Vol.1560・令和8年12月15日、パブコメ中）。
+             決まったら req を "◎" にし、plan から消す。
+     認知症介護基礎研修（資格のない職員。訪問介護は対象外）は別の制度の受講義務なので、◎ には入れず注記にする。
+
+   ■ 動画（videos）
+     題名は、いまの VIDEO ページのサンプル動画（YouTube の題名「動画で法定研修を学ぼう！！＜〇〇編＞」）から。
+     長さ（min・sec）は全編の長さ。確かめられたものだけ入れる。
+     分からないものは null（画面では「確認中」と出る）。
+     lecturer … 講師の id（下の lecturers）。分からなければ空欄。
+     sample … ページで流すサンプル動画の YouTube ID（公開中の短い動画）。
+     全編の動画の ID は公式LINEの受講者向けなので、このページには書かない。
+     confirm: true … 載せるかどうか協会に確認中（一覧に「確認中」の札が付き、冒頭の数には入れない）。
+*/
+window.ZV_DATA = {
+  updated: "2026-12-19",
+
+  services: [
+    { id: "houmon",  short: "訪問介護",       name: "訪問介護" },
+    { id: "tsusho",  short: "通所介護",       name: "通所介護（デイサービス）" },
+    { id: "gh",      short: "グループホーム", name: "認知症対応型共同生活介護（グループホーム）" },
+    { id: "tokutei", short: "特定施設",       name: "特定施設入居者生活介護" },
+    { id: "tokuyo",  short: "特養",           name: "介護老人福祉施設（特別養護老人ホーム）" },
+    { id: "roken",   short: "老健",           name: "介護老人保健施設" },
+    { id: "iryoin",  short: "介護医療院",     name: "介護医療院" }
+  ],
+
+  topics: [
+    { id: "ninchi",   short: "認知症ケア",     name: "認知症及び認知症ケアに関する研修",
+      req: { houmon: "○", tsusho: "○", gh: "○", tokutei: "○", tokuyo: "○", roken: "○", iryoin: "○" } },
+    { id: "privacy",  short: "プライバシー保護", name: "利用者のプライバシーの保護の取組に関する研修",
+      req: { houmon: "○", tsusho: "○", gh: "○", tokutei: "○", tokuyo: "○", roken: "○", iryoin: "○" } },
+    { id: "kosoku",   short: "身体拘束の適正化", name: "身体的拘束等の適正化のための研修",
+      req: { houmon: "○", tsusho: "○", gh: "◎", tokutei: "◎", tokuyo: "◎", roken: "◎", iryoin: "◎" }, plan: { tsusho: "案" } },
+    { id: "gyakutai", short: "虐待防止",       name: "高齢者虐待防止のための研修",
+      req: { houmon: "◎", tsusho: "◎", gh: "◎", tokutei: "◎", tokuyo: "◎", roken: "◎", iryoin: "◎" } },
+    { id: "rinri",    short: "倫理・法令遵守", name: "倫理及び法令遵守に関する研修",
+      req: { houmon: "○", tsusho: "○", gh: "○", tokutei: "○", tokuyo: "○", roken: "○", iryoin: "○" } },
+    { id: "jiko",     short: "事故の予防",     name: "事故の発生予防又はその再発の防止に関する研修",
+      req: { houmon: "○", tsusho: "○", gh: "○", tokutei: "○", tokuyo: "◎", roken: "◎", iryoin: "◎" }, plan: { houmon: "案", tsusho: "案", gh: "案", tokutei: "案" } },
+    { id: "kinkyu",   short: "緊急時の対応",   name: "事故の発生等緊急時の対応に関する研修",
+      req: { houmon: "○", tsusho: "○", gh: "○", tokutei: "○", tokuyo: "○", roken: "○", iryoin: "○" } },
+    { id: "kansen",   short: "感染症・食中毒", name: "感染症及び食中毒の発生の予防及びまん延の防止に関する研修",
+      req: { houmon: "◎", tsusho: "◎", gh: "◎", tokutei: "◎", tokuyo: "◎", roken: "◎", iryoin: "◎" } },
+    { id: "bcp",      short: "BCP",            name: "業務継続計画（BCP）に関する研修",
+      req: { houmon: "◎", tsusho: "◎", gh: "◎", tokutei: "◎", tokuyo: "◎", roken: "◎", iryoin: "◎" } },
+    { id: "iryo",     short: "医療",           name: "医療に関する教育、研修",
+      req: { tokuyo: "○" } },
+    { id: "terminal", short: "ターミナルケア", name: "ターミナルケアに関する研修",
+      req: { tokuyo: "○", iryoin: "○" } },
+    { id: "seishin",  short: "精神的ケア",     name: "精神的ケアに関する研修",
+      req: { tokuyo: "○" } },
+    { id: "saigai",   short: "非常災害",       name: "非常災害時の対応に関する研修",
+      req: { tsusho: "○", gh: "○", tokutei: "○", tokuyo: "○", roken: "○", iryoin: "○" } },
+    { id: "yobo",     short: "介護予防",       name: "介護予防及び要介護度進行予防に関する研修",
+      req: { tokutei: "○" } },
+    { id: "setsugu",  short: "接遇",           name: "接遇に関する研修",
+      req: { houmon: "○" } }
+  ],
+
+  /* 講師。
+     肩書きは、いまのもの（令和8年4月からの体制）。動画の収録時とちがうことがある。
+     check … まだ確かめられていないこと。講師紹介のページに「確認中」の印で出る。確かめたら空欄にする。
+     photo は img/ に置いた写真のパス（3:4 の縦長）。空欄なら「写真準備中」の枠が出る。
+     動画の lecturer にこの id を入れると、講師紹介のページに「担当している動画」として自動で並ぶ。 */
+  lecturers: [
+    { id: "t1", name: "上本 純也", kana: "うえもと じゅんや",
+      role: "社会福祉法人フラワー園 施設ゼネラルマネージャー（特別養護老人ホームフラワー園・特別養護老人ホームあんのん 事業所長）",
+      photo: "", license: "", career: "", message: "", check: "" },
+    { id: "t2", name: "三浦 有貴", kana: "みうら ゆき",
+      role: "社会福祉法人フラワー園 在宅ゼネラルマネージャー（デイサービスセンター西日置フラワー園・まちあい処〜おかってDAY〜 事業所長）",
+      photo: "", license: "", career: "", message: "", check: "" },
+    { id: "t3", name: "服部 聖", kana: "",
+      role: "社会福祉法人フラワー園 特別養護老人ホームフラワー園 介護リーダー",
+      photo: "", license: "介護福祉士", career: "", message: "", check: "ふりがなを確認中" },
+    { id: "t4", name: "鯉江 礼子", kana: "こいえ あやこ",
+      role: "社会福祉法人フラワー園 デイサービスセンター西日置フラワー園 主任生活相談員",
+      photo: "", license: "", career: "", message: "", check: "" },
+    { id: "t5", name: "大道 陽介", kana: "",
+      role: "社会福祉法人フラワー園 特別養護老人ホームあんのん（動画の収録時）",
+      photo: "", license: "", career: "", message: "", check: "ふりがなと、いまの所属・肩書きを確認中" },
+    { id: "t6", name: "山﨑 朱美", kana: "やまざき あけみ",
+      role: "社会福祉法人フラワー園 まちあい処〜おかってDAY〜 介護職員",
+      photo: "", license: "介護福祉士", career: "", message: "", check: "" },
+    { id: "t7", name: "菅谷", kana: "すがや ゆうこ",
+      role: "社会福祉法人フラワー園 特別養護老人ホームあんのん",
+      photo: "", license: "", career: "", message: "", check: "下のお名前の漢字と、肩書きを確認中" },
+    { id: "t8", name: "高岡 里帆", kana: "",
+      role: "社会福祉法人フラワー園 ケアハウスほっとはっと 生活相談員",
+      photo: "", license: "作業療法士", career: "", message: "", check: "ふりがなを確認中" }
+  ],
+
+  videos: [
+    /* いまの VIDEO ページに載っている10テーマ・11本（サンプルの題名は YouTube で照合済み 2026-12-18） */
+    { topic: "ninchi",   title: "認知症の理解編",               min: 28, sec: 51, lecturer: "t1", sample: "98xXJgRKjhQ" },
+    { topic: "privacy",  title: "プライバシー編",               min: null, sec: null, lecturer: "", sample: "qK1CwSIiizw" },
+    { topic: "setsugu",  title: "接遇編",                       min: 22, sec: 46, lecturer: "t1", sample: "hulAdo10upg" },
+    { topic: "kosoku",   title: "身体拘束編 その1",             min: 8,  sec: 49, lecturer: "t2", sample: "-PQARpTcI64" },
+    { topic: "kosoku",   title: "身体拘束編 その2",             min: null, sec: null, lecturer: "", sample: "F7aVCr2IZwg" },
+    { topic: "jiko",     title: "事故防止編",                   min: 13, sec: 23, lecturer: "t5", sample: "I0rJxeotk8c" },
+    { topic: "saigai",   title: "非常災害時の対応編",           min: null, sec: null, lecturer: "", sample: "DNIoZkiCj6I" },
+    { topic: "rinri",    title: "倫理・法令遵守編",             min: null, sec: null, lecturer: "", sample: "UcYJ7ecy8Lc" },
+    { topic: "seishin",  title: "精神的ケア編",                 min: 13, sec: 12, lecturer: "t8", sample: "Bs55S1BHfUc" },
+    { topic: "kansen",   title: "感染症と食中毒編",             min: 7,  sec: 25, lecturer: "t7", sample: "Z7u-w-To7sQ" },
+    { topic: "yobo",     title: "介護予防と要介護度進行予防編", min: null, sec: null, lecturer: "", sample: "Q2tBY-zRSds" },
+
+    /* サンプルがない動画（押すと公式LINEの案内が出る） */
+    { topic: "gyakutai", title: "虐待防止編",                   min: 11, sec: 41, lecturer: "t3", sample: "" },
+    { topic: "gyakutai", title: "虐待防止編 part2",             min: 12, sec: 53, lecturer: "t4", sample: "" },
+    { topic: "jiko",     title: "事故防止編 part2",             min: 8,  sec: 47, lecturer: "t6", sample: "" }
+  ]
+};
