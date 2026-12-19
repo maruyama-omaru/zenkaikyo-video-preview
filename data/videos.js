@@ -18,7 +18,7 @@
      長さ（min・sec）は全編の長さ。確かめられたものだけ入れる。
      分からないものは null（画面では「確認中」と出る）。
      lecturer … 講師の id（下の lecturers）。分からなければ空欄。
-     sample … ページで流すサンプル動画の YouTube ID（公開中の短い動画）。
+     sample … サンプル動画の YouTube ID（公開中の短い動画）。ページで流すのは、下の samples に入れたものだけ。
      全編の動画の ID は公式LINEの受講者向けなので、このページには書かない。
      confirm: true … 載せるかどうか協会に確認中（一覧に「確認中」の札が付き、冒頭の数には入れない）。
 */
@@ -80,41 +80,57 @@ window.ZV_DATA = {
     { id: "t2", name: "三浦 有貴", kana: "みうら ゆき",
       role: "社会福祉法人フラワー園 在宅ゼネラルマネージャー（デイサービスセンター西日置フラワー園・まちあい処〜おかってDAY〜 事業所長）",
       photo: "", license: "", career: "", message: "", check: "" },
-    { id: "t3", name: "服部 聖", kana: "",
+    { id: "t3", name: "服部 聖", kana: "はっとり さとし",
       role: "社会福祉法人フラワー園 特別養護老人ホームフラワー園 介護リーダー",
       photo: "", license: "介護福祉士", career: "", message: "", check: "ふりがなを確認中" },
     { id: "t4", name: "鯉江 礼子", kana: "こいえ あやこ",
       role: "社会福祉法人フラワー園 デイサービスセンター西日置フラワー園 主任生活相談員",
       photo: "", license: "", career: "", message: "", check: "" },
-    { id: "t5", name: "大道 陽介", kana: "",
+    { id: "t5", name: "大道 陽介", kana: "おおみち ようすけ",
       role: "社会福祉法人フラワー園 特別養護老人ホームあんのん（動画の収録時）",
-      photo: "", license: "", career: "", message: "", check: "ふりがなと、いまの所属・肩書きを確認中" },
+      photo: "", license: "", career: "", message: "", check: "いまの所属・肩書きを確認中" },
     { id: "t6", name: "山﨑 朱美", kana: "やまざき あけみ",
       role: "社会福祉法人フラワー園 まちあい処〜おかってDAY〜 介護職員",
       photo: "", license: "介護福祉士", career: "", message: "", check: "" },
-    { id: "t7", name: "菅谷", kana: "すがや ゆうこ",
+    { id: "t7", name: "菅谷 由布子", kana: "すがや ゆうこ",
       role: "社会福祉法人フラワー園 特別養護老人ホームあんのん",
-      photo: "", license: "", career: "", message: "", check: "下のお名前の漢字と、肩書きを確認中" },
+      photo: "", license: "", career: "", message: "", check: "肩書きを確認中" },
     { id: "t8", name: "高岡 里帆", kana: "",
       role: "社会福祉法人フラワー園 ケアハウスほっとはっと 生活相談員",
-      photo: "", license: "作業療法士", career: "", message: "", check: "ふりがなを確認中" }
+      photo: "", license: "作業療法士", career: "", message: "", check: "ふりがなを確認中" },
+    { id: "t9", name: "丸山 隼人", kana: "まるやま はやと",
+      role: "株式会社結の樹 代表取締役",
+      photo: "", license: "", career: "", message: "", check: "" },
+    { id: "t10", name: "大関 美里", kana: "おおぜき みさと",
+      role: "DASUケアLAB® 代表",
+      photo: "", license: "", career: "", message: "", check: "いまの肩書きを確認中" }
+  ],
+
+  /* 「まずは、見てみる」に並べるサンプル（この順に並ぶ）。
+     sample … videos の sample と同じ ID ／ img … サムネイル（16:9・640×360） */
+  samples: [
+    { sample: "UcYJ7ecy8Lc", img: "img/sample-rinri.jpg" },
+    { sample: "-PQARpTcI64", img: "img/sample-kosoku1.jpg" },
+    { sample: "qK1CwSIiizw", img: "img/sample-privacy.jpg" },
+    { sample: "Bs55S1BHfUc", img: "img/sample-seishin.jpg" },
+    { sample: "98xXJgRKjhQ", img: "img/sample-ninchi.jpg" }
   ],
 
   videos: [
     /* いまの VIDEO ページに載っている10テーマ・11本（サンプルの題名は YouTube で照合済み 2026-12-18） */
     { topic: "ninchi",   title: "認知症の理解編",               min: 28, sec: 51, lecturer: "t1", sample: "98xXJgRKjhQ" },
-    { topic: "privacy",  title: "プライバシー編",               min: null, sec: null, lecturer: "", sample: "qK1CwSIiizw" },
+    { topic: "privacy",  title: "プライバシー編",               min: null, sec: null, lecturer: "t10", sample: "qK1CwSIiizw" },
     { topic: "setsugu",  title: "接遇編",                       min: 22, sec: 46, lecturer: "t1", sample: "hulAdo10upg" },
     { topic: "kosoku",   title: "身体拘束編 その1",             min: 8,  sec: 49, lecturer: "t2", sample: "-PQARpTcI64" },
-    { topic: "kosoku",   title: "身体拘束編 その2",             min: null, sec: null, lecturer: "", sample: "F7aVCr2IZwg" },
+    { topic: "kosoku",   title: "身体拘束編 その2",             min: null, sec: null, lecturer: "t2", sample: "F7aVCr2IZwg" },
     { topic: "jiko",     title: "事故防止編",                   min: 13, sec: 23, lecturer: "t5", sample: "I0rJxeotk8c" },
-    { topic: "saigai",   title: "非常災害時の対応編",           min: null, sec: null, lecturer: "", sample: "DNIoZkiCj6I" },
-    { topic: "rinri",    title: "倫理・法令遵守編",             min: null, sec: null, lecturer: "", sample: "UcYJ7ecy8Lc" },
+    { topic: "saigai",   title: "非常災害時の対応編",           min: null, sec: null, lecturer: "t5", sample: "DNIoZkiCj6I" },
+    { topic: "rinri",    title: "倫理・法令遵守編",             min: null, sec: null, lecturer: "t9", sample: "UcYJ7ecy8Lc" },
     { topic: "seishin",  title: "精神的ケア編",                 min: 13, sec: 12, lecturer: "t8", sample: "Bs55S1BHfUc" },
     { topic: "kansen",   title: "感染症と食中毒編",             min: 7,  sec: 25, lecturer: "t7", sample: "Z7u-w-To7sQ" },
-    { topic: "yobo",     title: "介護予防と要介護度進行予防編", min: null, sec: null, lecturer: "", sample: "Q2tBY-zRSds" },
+    { topic: "yobo",     title: "介護予防と要介護度進行予防編", min: null, sec: null, lecturer: "t8", sample: "Q2tBY-zRSds" },
 
-    /* サンプルがない動画（押すと公式LINEの案内が出る） */
+    /* サンプルがない動画 */
     { topic: "gyakutai", title: "虐待防止編",                   min: 11, sec: 41, lecturer: "t3", sample: "" },
     { topic: "gyakutai", title: "虐待防止編 part2",             min: 12, sec: 53, lecturer: "t4", sample: "" },
     { topic: "jiko",     title: "事故防止編 part2",             min: 8,  sec: 47, lecturer: "t6", sample: "" }

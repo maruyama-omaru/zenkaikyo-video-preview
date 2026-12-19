@@ -1,6 +1,6 @@
 /* 動画で学ぼう！法定研修 ― 画面の動き
    ・動画一覧をサービスの種類で絞り込む（?s=houmon のように URL でも開ける）
-   ・カード／一覧表の切り替え、対応表、サンプル動画の枠
+   ・サンプルの横めくりと再生の枠、全動画の一覧、対応表
    ・数（テーマ・本数・合計時間）は data/videos.js から数える（数を直すのはデータだけ） */
 (function () {
   "use strict";
@@ -19,7 +19,6 @@
   var known = function (v) { return v.min != null && v.sec != null; };
   var secOf = function (v) { return known(v) ? v.min * 60 + v.sec : 0; };
   var timeJa = function (v) { return known(v) ? v.min + "分" + pad(v.sec) + "秒" : TBD("確認中"); };
-  var timeNum = function (v) { return known(v) ? v.min + ":" + pad(v.sec) : TBD("確認中"); };
   var hm = function (total) {
     var m = Math.round(total / 60), h = Math.floor(m / 60);
     m = m % 60;
@@ -60,10 +59,11 @@
 
   /* ---------- 冒頭の数 ---------- */
   $$('[data-count="topics"]').forEach(function (el) { el.textContent = officialTopics.length; });
+  $$('[data-count="samples"]').forEach(function (el) { el.textContent = (D.samples || []).length; });
   $$('[data-count="videos"]').forEach(function (el) { el.textContent = official.length; });
 
   /* ---------- 絞り込み ---------- */
-  var state = { s: "all", view: "card" };
+  var state = { s: "all" };
   var params = new URLSearchParams(location.search);
   if (params.get("s") && serviceById[params.get("s")]) state.s = params.get("s");
 
@@ -81,13 +81,6 @@
     if (state.s === "all") u.searchParams.delete("s"); else u.searchParams.set("s", state.s);
     history.replaceState(null, "", u.pathname + u.search + u.hash);
     render();
-  });
-
-  $$(".seg__btn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.view = b.getAttribute("data-view");
-      render();
-    });
   });
 
   /* いま選んでいるサービスで、見せる動画と、動画がまだない研修を決める
@@ -118,37 +111,27 @@
   function reqBadge(t) {
     if (state.s === "all") return "";
     var r = t.req[state.s], out = "";
-    if (r === "◎") out += '<span class="vcard__badge vcard__badge--must">◎ 義務</span>';
-    if (r === "○") out += '<span class="vcard__badge vcard__badge--rec">○ 情報公表の項目</span>';
-    if (t.plan && t.plan[state.s]) out += '<span class="vcard__badge vcard__badge--plan">令和9年度から義務の案</span>';
+    if (r === "◎") out += '<span class="vbadge vbadge--must">◎ 義務</span>';
+    if (r === "○") out += '<span class="vbadge vbadge--rec">○ 情報公表の項目</span>';
+    if (t.plan && t.plan[state.s]) out += '<span class="vbadge vbadge--plan">令和9年度から義務の案</span>';
     return out;
   }
-  var confirmTag = function (v) { return v.confirm ? '<span class="vcard__badge vcard__badge--tbd">載せるか確認中</span>' : ""; };
+  var confirmTag = function (v) { return v.confirm ? '<span class="vbadge vbadge--tbd">載せるか確認中</span>' : ""; };
 
-  var cardHtml = function (v, i) {
-    var tp = topicById[v.topic];
-    return '<li class="vcard"><button type="button" class="vcard__btn" data-i="' + D.videos.indexOf(v) + '">' +
-      '<span class="vthumb"><span class="vthumb__no">' + pad(i + 1) + '</span><span class="vthumb__t">' + esc(tp.short) + "</span>" +
-      '<span class="vthumb__play" aria-hidden="true"></span></span>' +
-      '<span class="vcard__body">' + reqBadge(tp) + confirmTag(v) +
-      '<span class="vcard__title">' + esc(v.title) + "</span>" +
-      '<span class="vcard__meta">全編 ' + timeJa(v) + "<br>講師：" + lecName(v) + "</span>" +
-      "</span></button></li>";
-  };
-  var rowHtml = function (v) {
-    var tp = topicById[v.topic];
-    var r = state.s !== "all" ? tp.req[state.s] : "";
-    return '<tr><td class="t-theme">' + (r ? '<span class="t-badge' + (r === "◎" ? " t-badge--must" : "") + '">' + r + "</span>" : "") +
-      esc(tp.short) + "</td><td>" + esc(v.title) + (v.confirm ? " " + TBD("（載せるか確認中）") : "") +
-      '</td><td class="num">' + timeNum(v) + "</td><td>" + lecName(v) + "</td></tr>";
+  /* 一覧の1行（番号・題名・講師・長さ） */
+  var tocHtml = function (list, start) {
+    return '<ul class="toc__list">' + list.map(function (v, i) {
+      return '<li><span class="toc__no" aria-hidden="true">' + pad(start + i + 1) + "</span>" +
+        '<span class="toc__main"><b>' + esc(v.title) + "</b>" +
+        '<span class="toc__sub">講師：' + lecName(v) + "</span>" +
+        '<span class="toc__badges">' + reqBadge(topicById[v.topic]) + confirmTag(v) + "</span></span>" +
+        '<span class="toc__time"><span class="sr-only">全編の長さ </span>' + timeJa(v) + "</span></li>";
+    }).join("") + "</ul>";
   };
 
   function render() {
     $$(".chip", chips).forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === state.s));
-    });
-    $$(".seg__btn").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === state.view));
     });
 
     var p = pick();
@@ -159,7 +142,7 @@
     var sm = $("#summary");
     if (!p.needed) {
       sm.innerHTML =
-        '<p class="summary__h">公開中の動画（すべて）<small>サービスの種類を選ぶと、その事業所で義務になっている研修の動画にしぼりこめます。</small></p>' +
+        '<p class="summary__h">公開中の動画（すべて）</p>' +
         '<div class="summary__nums">' +
         "<div><b>" + officialTopics.length + "<small>テーマ</small></b><span>研修のテーマ</span></div>" +
         "<div><b>" + official.length + "<small>本</small></b><span>動画</span></div>" +
@@ -196,28 +179,13 @@
         '<p class="summary__src">出典：厚生労働省の運営基準・解釈通知（◎）、「介護サービス情報の公表」制度の運営情報調査票 令和8年度版（○）。くわしくは下の対応表へ。</p>';
     }
 
-    $("#view-count").textContent = p.needed ? "必要な研修の動画 " + p.videos.length + "本" : p.videos.length + "本の動画";
-
-    /* カード */
-    var cards = p.videos.map(cardHtml).join("");
-    if (p.others.length) {
-      cards += '<li class="vcards__group" role="presentation"><h3>あわせて見たい動画<small>' + esc(serviceById[state.s].short) + 'の対象ではないテーマ・' + p.others.length + "本</small></h3></li>" +
-        p.others.map(function (v, i) { return cardHtml(v, p.videos.length + i); }).join("");
-    }
-    $("#vcards").innerHTML = cards;
-
-    /* 一覧表 */
-    var rows = p.videos.map(rowHtml).join("");
-    if (p.others.length) {
-      rows += '<tr class="vtable__group"><th colspan="4" scope="rowgroup">あわせて見たい動画（' + p.others.length + "本）</th></tr>" +
-        p.others.map(rowHtml).join("");
-    }
-    $("#vtable tbody").innerHTML = rows;
-    $("#vtable tfoot").innerHTML = "<tr><td>" + (p.needed ? "必要な研修の合計" : "合計") + "</td><td>" + p.videos.length + "本" +
-      (tt.unknown ? "（長さ確認中 " + tt.unknown + "本）" : "") + '</td><td class="num">' + tt.text + "</td><td></td></tr>";
-
-    $("#vcards").hidden = state.view !== "card";
-    $("#vtable-wrap").hidden = state.view !== "table";
+    /* 全動画の一覧 */
+    $("#toc").innerHTML = (p.needed ? '<h4 class="toc__h">必要な研修の動画<small>' + p.videos.length + "本</small></h4>" : "") +
+      tocHtml(p.videos, 0) +
+      (p.others.length
+        ? '<h4 class="toc__h">あわせて見たい動画<small>' + esc(serviceById[state.s].short) + "の対象ではないテーマ・" + p.others.length + "本</small></h4>" +
+          tocHtml(p.others, p.videos.length)
+        : "");
 
     /* 動画がまだない研修 */
     var ms = $("#missing");
@@ -258,23 +226,45 @@
     $("#mtable").innerHTML = head + body;
   }
 
+  /* ---------- サンプル（横めくり） ---------- */
+  var videoBySample = {};
+  D.videos.forEach(function (v) { if (v.sample) videoBySample[v.sample] = v; });
+  var sl = $("#samples");
+  sl.innerHTML = (D.samples || []).map(function (x) {
+    var v = videoBySample[x.sample], t = lecById[v.lecturer];
+    return '<li><button type="button" class="sample" data-id="' + esc(x.sample) + '">' +
+      '<span class="sample__img"><img src="' + esc(x.img) + '" alt="" width="640" height="360" loading="lazy" decoding="async">' +
+      '<span class="sample__play" aria-hidden="true"></span></span>' +
+      '<span class="sample__t">' + esc(v.title) + '<span class="sr-only">のサンプルを見る</span></span>' +
+      '<span class="sample__who">講師：' + (t && t.name ? esc(t.name) : TBD("確認中")) + "</span></button></li>";
+  }).join("");
+
+  var prev = $("#samples-prev"), next = $("#samples-next");
+  var setNav = function () {
+    prev.disabled = sl.scrollLeft <= 2;
+    next.disabled = sl.scrollLeft >= sl.scrollWidth - sl.clientWidth - 2;
+  };
+  var move = function (dir) {
+    var li = sl.children;
+    var step = li.length > 1 ? li[1].offsetLeft - li[0].offsetLeft : sl.clientWidth;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+    sl.scrollBy({ left: dir * step, behavior: calm ? "auto" : "smooth" });
+  };
+  prev.addEventListener("click", function () { move(-1); });
+  next.addEventListener("click", function () { move(1); });
+  sl.addEventListener("scroll", setNav, { passive: true });
+  window.addEventListener("resize", setNav);
+  setNav();
+
   /* ---------- サンプル動画の枠 ---------- */
   var dlg = $("#player");
-  $("#vcards").addEventListener("click", function (e) {
-    var b = e.target.closest(".vcard__btn");
+  sl.addEventListener("click", function (e) {
+    var b = e.target.closest(".sample");
     if (!b) return;
-    var v = D.videos[+b.getAttribute("data-i")];
-    $("#player-h").textContent = v.title + (v.sample ? "（サンプル）" : "");
-    var body = $("#player-body");
-    if (v.sample) {
-      body.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.sample) +
-        '?autoplay=1&amp;rel=0" title="' + esc(v.title) + '（サンプル）" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-    } else {
-      body.innerHTML = '<div class="player__empty"><div><p>この動画は、公式LINEを友だち追加すると見られます。</p>' +
-        '<p class="player__tbd">サンプル動画はまだありません（載せるかを協会に確認中）。</p>' +
-        '<p class="player__cta"><a class="btn btn--white" href="https://lin.ee/VheIa7m" target="_blank" rel="noopener">' +
-        '<span class="line-mark" aria-hidden="true">LINE</span>友だち追加で受講する</a></p></div></div>';
-    }
+    var v = videoBySample[b.getAttribute("data-id")];
+    $("#player-h").textContent = v.title + "（サンプル）";
+    $("#player-body").innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.sample) +
+      '?autoplay=1&amp;rel=0" title="' + esc(v.title) + '（サンプル）" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   });
   var closeDlg = function () { $("#player-body").innerHTML = ""; if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); };

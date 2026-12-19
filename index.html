@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Roboto:ital,wght@1,700;1,800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261219g">
+<link rel="stylesheet" href="css/style.css?v=20261219h">
 <!-- 確認用の合言葉（公開時はこのブロックと .pv-gate・.pv-bar を消す） -->
 <script>(function(){var ok=false;try{ok=localStorage.getItem("zv-preview")==="0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c"}catch(e){}if(!ok)document.documentElement.classList.add("pv-locked")})()</script>
 </head>
@@ -186,8 +186,25 @@
       <div class="sec-head">
         <p class="sec-no en" aria-hidden="true">05</p>
         <h2 id="list-h">動画一覧</h2>
-        <p>サービスの種類を選ぶと、その事業所で必要な研修と、見る動画にしぼりこめます。</p>
       </div>
+      <div class="list__bar">
+        <h3 class="list__h" id="samples-h">まずは、見てみる<small><span data-count="samples">5</span>本のサンプル（各1分半ほど）</small></h3>
+        <div class="snav">
+          <button type="button" class="snav__btn" id="samples-prev" aria-label="前のサンプルへ"><span aria-hidden="true">←</span></button>
+          <button type="button" class="snav__btn" id="samples-next" aria-label="次のサンプルへ"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="samples" id="samples" aria-labelledby="samples-h"></ul>
+
+    <div class="wrap">
+      <div class="list__line">
+        <p>続きは、公式LINEで。<br>全<span data-count="videos">14</span>本を見られます。</p>
+        <a class="btn btn--fill btn--lg" href="https://lin.ee/VheIa7m" target="_blank" rel="noopener"><span class="line-mark" aria-hidden="true">LINE</span>友だち追加で受講する</a>
+      </div>
+
+      <h3 class="list__h">全<span data-count="videos">14</span>本の一覧<small>サービスの種類を選ぶと、その事業所で必要な研修と、見る動画にしぼりこめます。</small></h3>
 
       <div class="filter" role="group" aria-label="サービスの種類で絞り込む">
         <p class="filter__label" id="filter-label">サービスの種類</p>
@@ -196,23 +213,7 @@
 
       <div class="summary" id="summary" aria-live="polite"></div>
 
-      <div class="viewbar">
-        <p class="viewbar__count" id="view-count"></p>
-        <div class="seg" role="group" aria-label="表示の切り替え">
-          <button type="button" class="seg__btn" data-view="card" aria-pressed="true">カード</button>
-          <button type="button" class="seg__btn" data-view="table" aria-pressed="false">一覧表</button>
-        </div>
-      </div>
-
-      <ul class="vcards" id="vcards"></ul>
-      <div class="vtable-wrap" id="vtable-wrap" hidden>
-        <table class="vtable" id="vtable">
-          <caption class="sr-only">動画の一覧表</caption>
-          <thead><tr><th scope="col">テーマ</th><th scope="col">動画</th><th scope="col" class="num">時間</th><th scope="col">講師</th></tr></thead>
-          <tbody></tbody>
-          <tfoot></tfoot>
-        </table>
-      </div>
+      <div class="toc" id="toc"></div>
 
       <div class="missing" id="missing" hidden></div>
 
@@ -239,8 +240,6 @@
           </ul>
         </div>
       </details>
-
-      <p class="list__note">ここに出ている動画はサンプルです。全編は、公式LINEを友だち追加すると見られます。</p>
     </div>
   </section>
 
@@ -304,7 +303,7 @@
       <div class="sec-head">
         <p class="sec-no en" aria-hidden="true">08</p>
         <h2 id="teachers-h">講師</h2>
-        <p>介護の現場で働く職員が、それぞれの研修を担当しています。</p>
+        <p>介護の現場を知る講師が、それぞれの研修を担当しています。</p>
       </div>
       <ul class="teachers" id="teachers-list"></ul>
       <p class="teachers__note tbd">講師の顔写真は、協会から届きしだい入ります。</p>
@@ -368,8 +367,8 @@
   </div>
 </dialog>
 
-<script src="data/videos.js?v=20261219g"></script>
-<script src="js/main.js?v=20261219g"></script>
-<script src="js/gate.js?v=20261219g"></script>
+<script src="data/videos.js?v=20261219h"></script>
+<script src="js/main.js?v=20261219h"></script>
+<script src="js/gate.js?v=20261219h"></script>
 </body>
 </html>
