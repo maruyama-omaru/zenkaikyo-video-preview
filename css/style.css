@@ -17,7 +17,7 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 16px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;font-family:"Noto Sans JP",sans-serif;font-size:1rem;line-height:1.7;letter-spacing:.02em;color:var(--ink);background:#fff;overflow-wrap:anywhere;line-break:strict}
+body{margin:0;font-family:"Noto Sans JP",sans-serif;font-size:1rem;line-height:1.7;letter-spacing:.02em;color:var(--ink);background:#fff;overflow-wrap:anywhere;line-break:strict;word-break:auto-phrase;text-wrap:pretty}
 @media (min-width:601px){body{line-height:1.8}}
 h1,h2,h3{line-height:1.4;word-break:auto-phrase}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .pv-gate input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(209,0,54,.2)}
 .pv-gate__err{color:#b3261e;font-weight:700}
 .pv-bar{background:var(--ink);color:#fff;font-size:.875rem;text-align:center;padding:8px 16px;line-height:1.6}
-.pv-bar b{color:#ffb37a}
+.pv-bar b{color:#ffb37a;white-space:nowrap}
 
 /* ---------- ボタン ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.75em 1.5em;border-radius:999px;font-weight:700;line-height:1.2;text-decoration:none;border:2px solid transparent;cursor:pointer;font-feature-settings:"palt";transition:background-color .2s var(--ease-out),transform .2s var(--ease-out),box-shadow .2s var(--ease-out)}
@@ -133,6 +133,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .worry__a{margin-top:32px;font-size:1.5rem;font-weight:900;line-height:1.4}
 .worry__a em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 65%,var(--accent-line) 65%)}
 @media (min-width:768px){.worry{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:768px) and (max-width:1023px){.hero h1{font-size:2.75rem}.worry li{padding:72px 24px 24px}}
 
 /* サービス概要 */
 .about{display:grid;gap:32px}
@@ -151,6 +152,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .feature h3{margin-top:16px;font-size:1.25rem;font-weight:700}
 .feature p:not(.feature__no){margin-top:8px;color:var(--ink-2)}
 @media (min-width:768px){.feature{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.feature li{padding:32px}}
+@media (min-width:768px) and (max-width:1023px){.feature li{padding:24px 8px}}
 
 /* ---------- 動画一覧 ---------- */
 .filter{display:grid;gap:8px}
@@ -167,10 +169,10 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .summary__h{font-size:1.25rem;font-weight:900;line-height:1.4}
 .summary__h small{display:block;font-size:.875rem;font-weight:400;color:var(--ink-2);margin-top:4px}
 .summary__nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.summary__nums div{background:#fff;border-radius:8px;padding:8px;text-align:center}
+.summary__nums div{background:#fff;border-radius:8px;padding:8px 4px;text-align:center}
 .summary__nums b{display:block;font-family:"Roboto",sans-serif;font-style:italic;font-weight:800;font-size:1.75rem;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
 .summary__nums b small{font-family:"Noto Sans JP",sans-serif;font-style:normal;font-weight:700;font-size:.875rem;margin-left:1px}
-.summary__nums span{display:block;font-size:.875rem;font-weight:700;line-height:1.4}
+.summary__nums span{display:block;font-size:.875rem;font-weight:700;line-height:1.4;letter-spacing:0}
 .summary__txt{margin-top:16px}
 .summary__txt b{color:var(--accent-deep)}
 .summary .tbd{display:block;margin-top:8px;font-size:.875rem}
@@ -183,6 +185,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .vcards__group small{font-size:.875rem;color:var(--ink-3)}
 .vtable__group th{padding-top:24px;font-weight:900;text-align:left;border-bottom:2px solid var(--ink)}
 @media (min-width:768px){.summary{padding:32px}.summary__nums{max-width:560px}}
+@media (max-width:374px){.summary{padding:24px 16px}.summary__nums{gap:4px}.summary__nums b{font-size:1.375rem}.summary__nums b small,.summary__nums span{font-size:.75rem}}
 
 .viewbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:32px}
 .viewbar__count{font-weight:700}
