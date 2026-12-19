@@ -278,14 +278,14 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* スマホの固定ボタン：最初の画面のボタン・最後のボタンが見えている間は出さない（同じボタンが2つ並ばないように） */
+  /* スマホの固定ボタン：ページの中の「友だち追加で受講する」が見えている間は出さない（同じボタンが2つ並ばないように） */
   var sticky = $("#sticky-cta");
   if ("IntersectionObserver" in window && sticky) {
     var seen = {};
-    var targets = [$(".hero__cta"), $(".cta-band"), $(".site-footer")];
+    var targets = [$(".hero__cta"), $(".cta-band"), $(".site-footer")].concat($$('main .btn[href*="lin.ee"]'));
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { seen[targets.indexOf(en.target)] = en.isIntersecting; });
-      var on = !seen[0] && !seen[1] && !seen[2];
+      var on = !targets.some(function (t, i) { return seen[i]; });
       sticky.classList.toggle("is-on", on);
       sticky.setAttribute("aria-hidden", String(!on));
       var a = sticky.querySelector("a");
