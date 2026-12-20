@@ -253,7 +253,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .matrix__legend{font-size:.875rem;color:var(--ink-2)}
 .matrix__legend b{color:var(--ink);margin-right:2px}
 .matrix__legend .has{color:var(--accent)}
-.matrix__scroll{overflow-x:auto;margin-top:16px}
+/* position:relative … 表の中の読み上げ用の文字が、スマホでページを横に広げないように */
+.matrix__scroll{position:relative;overflow-x:auto;margin-top:16px}
 .mtable{border-collapse:collapse;min-width:640px;width:100%;font-size:.875rem}
 .mtable th,.mtable td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:center;line-height:1.4}
 .mtable thead th{font-weight:700;vertical-align:bottom;background:var(--paper-2)}
