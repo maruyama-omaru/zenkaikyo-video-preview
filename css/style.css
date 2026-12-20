@@ -237,45 +237,81 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .answer span{display:inline-block}
 .summary p+p{margin-top:8px}
 
-/* 全動画の一覧：区分ごとの白い面と、講師の顔写真の行 */
-.toc{margin-top:32px;display:grid;gap:32px}
+/* 研修項目×サービスの表 */
+.toc{margin-top:32px;display:grid;gap:48px}
 .summary:empty+.toc{margin-top:40px}
-.panel{background:#fff;border-radius:var(--r-panel);padding:24px 16px 8px}
-.panel__h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:8px}
-.panel__h h4{margin:0;font-size:1.25rem;font-weight:900;line-height:1.4}
-.panel__h h4 small{margin-left:8px;font-size:1rem;font-weight:400;color:var(--ink-2)}
-.panel__h p{flex:0 0 100%;color:var(--ink-2)}
+.nb{white-space:nowrap}
+.reqt-wrap{background:#fff;border-radius:var(--r-panel);padding:16px 8px}
+.reqt-key,.reqt-hint{margin-bottom:8px;padding:0 4px;font-size:.875rem;color:var(--ink-2)}
+.reqt{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;line-height:1.5}
+.reqt th,.reqt td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.reqt thead th{background:var(--ink);color:#fff;font-size:.875rem}
+.reqt thead th:first-child{width:36%;border-radius:8px 0 0 0}
+.reqt tbody th{padding:8px 4px;font-size:.875rem;font-weight:700}
+.reqt .reqt__s{padding:12px 0;text-align:center;border-left:1px solid rgba(255,255,255,.2)}
+.reqt__s span{writing-mode:vertical-rl;letter-spacing:.08em;white-space:nowrap}
+.reqt .reqt__s.is-on{background:var(--accent)}
+.reqt .reqt__m{position:relative;padding:8px 0;text-align:center;border-left:1px solid var(--line)}
+.reqt .reqt__m.must{color:var(--accent);font-weight:900}
+.reqt .reqt__m.none{background:var(--paper-2)}
+.reqt.has-s .reqt__m:not(.is-on){color:#767278;font-weight:400}
+.reqt .reqt__m.is-on{background:var(--accent-pale);font-size:1.25rem;font-weight:900;line-height:1.2}
+.reqt .reqt__all{text-align:center;font-size:.875rem;color:var(--ink-2);border-left:1px solid var(--line)}
+.reqt .reqt__v{display:none}
+.reqt__line{display:grid;grid-template-columns:minmax(0,1fr) 6em 5em;gap:8px}
+.has-s .reqt__line{grid-template-columns:minmax(0,1fr) 5em}
+.reqt__line+.reqt__line{margin-top:8px}
+.reqt__line time{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.reqt__line .text-link,.vcard .text-link{color:inherit;font-weight:400;text-decoration-color:#b9b4b6}
+.reqt__no{color:var(--ink-3)}
+@media (min-width:1024px){
+  .reqt-wrap{padding:24px 32px 32px}
+  .reqt-key{padding:0}
+  .reqt-hint{display:none}
+  .reqt thead th:first-child{width:176px}
+  .reqt tbody th{padding:8px;font-size:1rem}
+  .reqt thead .reqt__s{width:48px}
+  .reqt .reqt__m{font-size:1.125rem}
+  .reqt .reqt__m.is-on{font-size:1.5rem;line-height:1}
+  .reqt .reqt__v{display:table-cell;padding-left:24px}
+  .reqt thead .reqt__v{border-radius:0 8px 0 0}
+}
+@media (max-width:1023px){.reqt thead th:nth-last-child(2){border-radius:0 8px 0 0}}
+
+/* 表の下の、動画のカード */
+.vgroup__h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}
+.vgroup__h h4{margin:0;font-size:1.25rem;font-weight:900;line-height:1.4}
+.vgroup__h.must h4{color:var(--accent)}
+.vgroup__h h4 small{margin-left:8px;font-size:1rem;font-weight:400;color:var(--ink-2)}
+.vgroup__h p{flex:0 0 100%;color:var(--ink-2)}
+.vgroup__no{margin-top:16px;color:var(--ink-2)}
 .often{background:var(--accent);color:#fff;border-radius:999px;padding:.4em .875em;font-size:.875rem;font-weight:700;line-height:1}
-.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:16px 0;line-height:1.6}
-.row+.row{border-top:1px solid var(--line)}
-.row__main{display:grid}
-.row__t{font-weight:700;line-height:1.5}
-.row__who{color:var(--ink-2)}
-.row__who small{margin-right:.5em;font-size:.875rem;color:var(--ink-3)}
-.row__who .text-link{color:inherit;font-weight:400;text-decoration-color:#b9b4b6}
-.row__note{font-size:.875rem;color:var(--ink-2)}
-.row__time{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.row--none .row__t{color:var(--ink-2);font-weight:400}
+.vcards{display:grid;gap:16px}
+.vcard{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;padding:16px;background:#fff;border-radius:var(--r-panel)}
+.vcard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.vcard__m{display:grid;gap:4px 8px;line-height:1.5}
+.vcard__m>span{font-size:.875rem;color:var(--ink-2)}
+.vcard .text-link{display:inline-block;line-height:24px}
+.vcard__time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vcard p{grid-column:1/-1;line-height:1.7}
+.vcard p small{display:block;margin-top:4px;font-size:.875rem;color:var(--ink-2)}
+@media (min-width:600px){
+  .vcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vcard{display:block;padding:0 0 24px;overflow:hidden}
+  .vcard img{border-radius:0}
+  .vcard__m{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:16px 16px 0}
+  .vcard__m b{grid-column:1/-1}
+  .vcard p{padding:8px 16px 0}
+}
+@media (min-width:1024px){
+  .vcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .vgroup__h h4{font-size:1.5rem}
+}
+/* 講師の顔（特徴の欄で使う） */
 .face{display:block;width:56px;height:56px;border-radius:calc(var(--r-panel)/2);object-fit:cover;object-position:50% 12%;background:var(--paper-2)}
 .face--none{display:grid;place-items:center;color:#a9a4a6}
-.face--none svg{width:28px;height:28px}
-@media (max-width:374px){
-  .row{grid-template-columns:56px minmax(0,1fr)}
-  .row__time{grid-column:2;text-align:left}
-  .row .face{grid-row:1/3;align-self:start}
-  .row--none .face{grid-row:auto}
-}
-@media (min-width:900px){
-  .panel{padding:32px 32px 16px}
-  .panel__h{margin-bottom:16px}
-  .panel__h h4{font-size:1.5rem}
-  .panel__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
-  .row{grid-template-columns:64px minmax(0,1fr) auto}
-  .row:nth-child(2){border-top:0}
-  .row .face{width:64px;height:64px}
-}
 
-/* 対応表 */
+/* ◎・○の説明と出典 */
 .matrix{margin-top:32px;background:#fff;border-radius:var(--r-panel)}
 .matrix summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 24px;font-weight:700;cursor:pointer;list-style:none}
 .matrix summary::-webkit-details-marker{display:none}
@@ -285,28 +321,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .matrix[open] .matrix__icon::after{transform:rotate(0)}
 .matrix__body{padding:0 16px 24px}
 @media (min-width:768px){.matrix__body{padding:0 24px 24px}}
-.matrix__legend{font-size:.875rem;color:var(--ink-2)}
-.matrix__legend b{color:var(--ink);margin-right:2px}
-.matrix__legend .has{color:var(--accent)}
-/* position:relative … 表の中の読み上げ用の文字が、スマホでページを横に広げないように */
-.matrix__scroll{position:relative;overflow-x:auto;margin-top:16px}
-.mtable{border-collapse:collapse;min-width:640px;width:100%;font-size:.875rem}
-.mtable th,.mtable td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:center;line-height:1.4}
-.mtable thead th{font-weight:700;vertical-align:bottom;background:var(--paper-2)}
-.mtable thead th.is-on{background:var(--ink);color:#fff}
-.mtable tbody th{text-align:left;font-weight:700;padding-left:8px;min-width:10em;position:sticky;left:0;background:#fff;z-index:1}
-.mtable thead th:first-child{position:sticky;left:0;z-index:2}
-.mtable td.must{color:var(--must);font-weight:900;font-size:1rem}
-.mtable td.rec{font-weight:700;font-size:1rem}
-.mtable td.plan,.matrix__legend b.plan{color:var(--ink-2);font-weight:700;font-size:.875rem}
-.mtable td.plan{white-space:nowrap}
 .matrix__notes{list-style:none;padding:0;margin-top:16px;display:grid;gap:8px;font-size:.875rem;line-height:1.7;color:var(--ink-2)}
 .matrix__notes b{color:var(--ink);margin-right:4px}
 .matrix__src{list-style:disc;padding-left:1.25em;margin:4px 0}
-.mtable__plan{display:inline-block;margin-left:2px;font-size:.875rem;font-weight:700;color:var(--ink-2);border:1px solid #c9c9cf;border-radius:4px;padding:0 3px;line-height:1.4;vertical-align:middle}
-.mtable td.is-on{background:var(--accent-pale)}
-.mtable td.has{color:var(--accent);font-weight:900}
-.mtable .tbdcol{color:#b8430d}
 
 /* ---------- 受講方法 ---------- */
 /* 丸いアイコンを点線でつなぐ */

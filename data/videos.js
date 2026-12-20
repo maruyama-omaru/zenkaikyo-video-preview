@@ -20,6 +20,7 @@
      lecturer … 講師の id（下の lecturers）。分からなければ空欄。
      sample … サンプル動画の YouTube ID（公開中の短い動画）。ページで流すのは、下の samples に入れたものだけ。
      全編の動画の ID は公式LINEの受講者向けなので、このページには書かない。
+     img … サムネ（YouTube のサムネを写したもの）。about … 動画の特徴。YouTube の説明欄の章立てから書いた。
      skill: true … 法定研修ではなく「スキルアップ研修」の動画（公式LINEの一覧の区分。一覧に札が付く）。
      confirm: true … 載せるかどうか協会に確認中（一覧に「確認中」の札が付き、冒頭の数には入れない）。
 */
@@ -136,26 +137,45 @@ window.ZV_DATA = {
   /* 公式LINEの動画一覧（19本・2026-12-19）と同じ順。長さは全編の動画で1本ずつ確認した。 */
   videos: [
     /* サンプルがある動画（サンプルの題名は YouTube で照合済み 2026-12-18） */
-    { topic: "ninchi",   title: "認知症の理解編",               min: 28, sec: 51, lecturer: "t1", sample: "98xXJgRKjhQ" },
-    { topic: "privacy",  title: "プライバシー編",               min: 15, sec: 18, lecturer: "t10", sample: "qK1CwSIiizw" },
-    { topic: "setsugu",  title: "接遇編",                       min: 22, sec: 46, lecturer: "t1", sample: "hulAdo10upg" },
-    { topic: "kosoku",   title: "身体拘束編 その1",             min: 8,  sec: 49, lecturer: "t2", sample: "-PQARpTcI64" },
-    { topic: "kosoku",   title: "身体拘束編 その2",             min: 10, sec: 3,  lecturer: "t2", sample: "F7aVCr2IZwg" },
-    { topic: "jiko",     title: "事故防止編",                   min: 13, sec: 23, lecturer: "t5", sample: "I0rJxeotk8c" },
-    { topic: "saigai",   title: "非常災害時の対応編",           min: 18, sec: 3,  lecturer: "t5", sample: "DNIoZkiCj6I" },
-    { topic: "rinri",    title: "倫理・法令遵守編",             min: 15, sec: 37, lecturer: "t9", sample: "UcYJ7ecy8Lc" },
-    { topic: "seishin",  title: "精神的ケア編",                 min: 13, sec: 12, lecturer: "t8", sample: "Bs55S1BHfUc" },
-    { topic: "kansen",   title: "感染症と食中毒編",             min: 7,  sec: 25, lecturer: "t7", sample: "Z7u-w-To7sQ" },
-    { topic: "yobo",     title: "介護予防と要介護度進行予防編", min: 7,  sec: 44, lecturer: "t8", sample: "Q2tBY-zRSds" },
+    { topic: "ninchi",   title: "認知症の理解編",               min: 28, sec: 51, lecturer: "t1", sample: "98xXJgRKjhQ",
+      img: "img/video-ninchi.jpg", about: "4大認知症と症状の基本、パーソンセンタードケアの考え方。演習の振り返りつき。" },
+    { topic: "privacy",  title: "プライバシー編",               min: 15, sec: 18, lecturer: "t10", sample: "qK1CwSIiizw",
+      img: "img/video-privacy.jpg", about: "個人情報とプライバシーの違い、起こりやすいプライバシーの侵害、個人情報の取り扱いルール。" },
+    { topic: "setsugu",  title: "接遇編",                       min: 22, sec: 46, lecturer: "t1", sample: "hulAdo10upg",
+      img: "img/video-setsugu.jpg", about: "接遇に必要な関係性と、傾聴・共感のスキルを、3つのステップで。" },
+    { topic: "kosoku",   title: "身体拘束編 その1",             min: 8,  sec: 49, lecturer: "t2", sample: "-PQARpTcI64",
+      img: "img/video-kosoku1.jpg", about: "身体拘束とは何か、なぜしてはいけないのか、例外3原則とは。" },
+    { topic: "kosoku",   title: "身体拘束編 その2",             min: 10, sec: 3,  lecturer: "t2", sample: "F7aVCr2IZwg",
+      img: "img/video-kosoku2.jpg", about: "身体拘束をしてしまう理由と、ゼロに向けて具体的にできること。" },
+    { topic: "jiko",     title: "事故防止編",                   min: 13, sec: 23, lecturer: "t5", sample: "I0rJxeotk8c",
+      img: "img/video-jiko1.jpg", about: "転倒の要因をワークで考えます。防げない事故との仕分け、予防策と発生時の対策。" },
+    { topic: "saigai",   title: "非常災害時の対応編",           min: 18, sec: 3,  lecturer: "t5", sample: "DNIoZkiCj6I",
+      img: "img/video-saigai.jpg", about: "災害の種類、火災の煙、避難したあとに命を守る行動、BCPとは何か。" },
+    { topic: "rinri",    title: "倫理・法令遵守編",             min: 15, sec: 37, lecturer: "t9", sample: "UcYJ7ecy8Lc",
+      img: "img/video-rinri.jpg", about: "倫理とは何か、法令遵守の基礎、介護保険との関わり。ワークと例題つき。" },
+    { topic: "seishin",  title: "精神的ケア編",                 min: 13, sec: 12, lecturer: "t8", sample: "Bs55S1BHfUc",
+      img: "img/video-seishin.jpg", about: "介護の仕事とストレスの関わり、ストレスコーピング、アンガーマネジメント。" },
+    { topic: "kansen",   title: "感染症と食中毒編",             min: 7,  sec: 25, lecturer: "t7", sample: "Z7u-w-To7sQ",
+      img: "img/video-kansen.jpg", about: "食中毒の種類と予防の3原則、スタンダードプリコーション、正しい手洗いの方法。" },
+    { topic: "yobo",     title: "介護予防と要介護度進行予防編", min: 7,  sec: 44, lecturer: "t8", sample: "Q2tBY-zRSds",
+      img: "img/video-yobo.jpg", about: "介護予防とは何か、生活リハビリの考え方と実践。" },
 
     /* サンプルがない動画 */
-    { topic: "harass",   title: "ハラスメント防止編",           min: 18, sec: 19, lecturer: "t11", sample: "j4o-AwV-Xd0" },
-    { topic: "terminal", title: "ターミナルケア編",             min: 14, sec: 4,  lecturer: "t12", sample: "" },
-    { topic: "iryo",     title: "医療編",                       min: 18, sec: 10, lecturer: "t12", sample: "" },
-    { topic: "gyakutai", title: "虐待防止編",                   min: 11, sec: 41, lecturer: "t3", sample: "" },
-    { topic: "ict",      title: "ICT機器編",                    min: 11, sec: 32, lecturer: "t3", sample: "", skill: true },
-    { topic: "nyuyoku",  title: "入浴介助の基礎編",             min: 14, sec: 41, lecturer: "t13", sample: "", skill: true },
-    { topic: "jiko",     title: "事故防止編 part2",             min: 8,  sec: 47, lecturer: "t6", sample: "" },
-    { topic: "gyakutai", title: "虐待防止編 part2",             min: 12, sec: 53, lecturer: "t4", sample: "" }
+    { topic: "harass",   title: "ハラスメント防止編",           min: 18, sec: 19, lecturer: "t11", sample: "j4o-AwV-Xd0",
+      img: "img/video-harass.jpg", about: "ハラスメントの種類、セクハラの事例、防止に必要なこと、介護現場での対応。" },
+    { topic: "terminal", title: "ターミナルケア編",             min: 14, sec: 4,  lecturer: "t12", sample: "",
+      img: "img/video-terminal.jpg", about: "ターミナルケアの意義、終末期の身体的・精神的ケアの課題、アドバンスケアプランニング。" },
+    { topic: "iryo",     title: "医療編",                       min: 18, sec: 10, lecturer: "t12", sample: "",
+      img: "img/video-iryo.jpg", about: "身体の基本的な構造と機能、高齢者に多い疾患、介護職ができる医療的ケア。" },
+    { topic: "gyakutai", title: "虐待防止編",                   min: 11, sec: 41, lecturer: "t3", sample: "",
+      img: "img/video-gyakutai1.jpg", about: "高齢者虐待の定義と種別、スリーロック、身体拘束の廃止、不適切ケアを考えます。" },
+    { topic: "ict",      title: "ICT機器編",                    min: 11, sec: 32, lecturer: "t3", sample: "", skill: true,
+      img: "img/video-ict.jpg", about: "ICTとは何か、介護現場での導入事例、メリットとデメリット。" },
+    { topic: "nyuyoku",  title: "入浴介助の基礎編",             min: 14, sec: 41, lecturer: "t13", sample: "", skill: true,
+      img: "img/video-nyuyoku.jpg", about: "ケア技術の向上と安全なケア、入浴拒否が起こる理由、実際にあった困難事例。" },
+    { topic: "jiko",     title: "事故防止編 part2",             min: 8,  sec: 47, lecturer: "t6", sample: "",
+      img: "img/video-jiko2.jpg", about: "転倒の事例をもとに、4つの視点で要因を整理し、再発防止策を考えるワーク。" },
+    { topic: "gyakutai", title: "虐待防止編 part2",             min: 12, sec: 53, lecturer: "t4", sample: "",
+      img: "img/video-gyakutai2.jpg", about: "虐待が起きてしまう理由とグレーゾーン。事例のワークで、自分の判断の癖に気づく。" }
   ]
 };
