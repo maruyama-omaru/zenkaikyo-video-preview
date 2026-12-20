@@ -135,15 +135,18 @@
   }
 
   /* 表の下の、動画のカード（サムネ・題名・講師・長さ・特徴） */
-  function cardsHtml(title, count, often, note, videos, missing) {
+  function cardHtml(v) {
+    var t = topicById[v.topic], tag = t.duty || (v.skill ? "スキルアップ研修" : "");
+    return '<li class="vcard"><img src="' + esc(v.img) + '" alt="" width="640" height="360" loading="lazy" decoding="async">' +
+        '<div class="vcard__m"><b>' + nb(v.title) + (v.confirm ? TBD("（載せるか確認中）") : "") + '</b><span><span class="sr-only">講師 </span>' + lecName(v) + '</span><span class="vcard__time"><span class="sr-only">全編の長さ </span>' + timeJa(v) + "</span></div>" +
+        "<p>" + nb(v.about) + (tag ? "<small>" + esc(tag) + "</small>" : "") + "</p></li>";
+  }
+  function cardsHtml(title, count, often, note, videos, missing, fold) {
     if (!videos.length && !missing.length) return "";
+    var cards = '<ul class="vcards">' + videos.map(cardHtml).join("") + "</ul>";
+    if (fold) return '<details class="vgroup vmore"><summary><span class="vmore__t">' + title + "<small>" + count + '</small></span><span class="matrix__icon" aria-hidden="true"></span></summary><p>' + note + "</p>" + cards + "</details>";
     return '<section class="vgroup"><div class="vgroup__h' + (often ? " must" : "") + '"><h4>' + title + "<small>" + count + "</small></h4>" + (often ? '<b class="often">' + often + "</b>" : "") + (note ? "<p>" + note + "</p>" : "") + "</div>" +
-      (videos.length ? '<ul class="vcards">' + videos.map(function (v) {
-        var t = topicById[v.topic], tag = t.duty || (v.skill ? "スキルアップ研修" : "");
-        return '<li class="vcard"><img src="' + esc(v.img) + '" alt="" width="640" height="360" loading="lazy" decoding="async">' +
-          '<div class="vcard__m"><b>' + nb(v.title) + (v.confirm ? TBD("（載せるか確認中）") : "") + '</b><span><span class="sr-only">講師 </span>' + lecName(v) + '</span><span class="vcard__time"><span class="sr-only">全編の長さ </span>' + timeJa(v) + "</span></div>" +
-          "<p>" + nb(v.about) + (tag ? "<small>" + esc(tag) + "</small>" : "") + "</p></li>";
-      }).join("") + "</ul>" : "") +
+      (videos.length ? cards : "") +
       (missing.length ? '<p class="vgroup__no">動画がまだない項目：' + missing.map(function (t) { return esc(t.short); }).join("、") + "</p>" : "") + "</section>";
   }
 
@@ -159,7 +162,7 @@
     var p = pick(), tt = total(p.videos), sm = $("#summary"), toc = $("#toc");
     if (!p.needed) {
       sm.innerHTML = "";
-      toc.innerHTML = tableHtml(p);
+      toc.innerHTML = tableHtml(p) + cardsHtml("動画の内容を見る", p.videos.length + "本", "", officialTopics.length + "テーマ、合計" + tt.text + "です。", p.videos, [], true);
     } else {
       var covered = p.needed.length - p.missing.length;
       sm.innerHTML = '<p class="answer">' + esc(serviceById[state.s].name) + "で必要な研修は、<span>" + p.needed.length + "項目。</span></p>" +
@@ -174,7 +177,7 @@
           ? "虐待防止は、新しく採用したときにも必ず行います。"
           : "新しく採用したときにも行います。", must.v, must.m) +
         cardsHtml("○ 情報公表の項目", pub.n + "項目", "", "国の「介護サービス情報の公表」で、研修の実施記録を報告・公表する項目です。", pub.v, pub.m) +
-        cardsHtml("あわせて見たい動画", p.others.length + "本", "", "", p.others, []);
+        cardsHtml("そのほかの動画", p.others.length + "本", "", "必要な研修のほかに、受講できる動画です。", p.others, [], true);
     }
   }
 

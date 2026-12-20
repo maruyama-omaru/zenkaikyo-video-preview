@@ -307,6 +307,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   .vcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .vgroup__h h4{font-size:1.5rem}
 }
+/* 必要な研修のほかの動画は、折りたたんでおく */
+.vmore summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:8px 24px;background:#fff;border-radius:var(--r-panel);cursor:pointer;list-style:none}
+.vmore summary::-webkit-details-marker{display:none}
+.vmore__t{font-size:1.25rem;font-weight:900;line-height:1.4}
+.vmore__t small{margin-left:8px;font-size:1rem;font-weight:400;color:var(--ink-2)}
+.vmore[open] .matrix__icon::after{transform:rotate(0)}
+.vmore>p{margin:16px 0;color:var(--ink-2)}
 /* 講師の顔（特徴の欄で使う） */
 .face{display:block;width:56px;height:56px;border-radius:calc(var(--r-panel)/2);object-fit:cover;object-position:50% 12%;background:var(--paper-2)}
 .face--none{display:grid;place-items:center;color:#a9a4a6}
