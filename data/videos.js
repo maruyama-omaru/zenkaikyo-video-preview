@@ -20,6 +20,7 @@
      lecturer … 講師の id（下の lecturers）。分からなければ空欄。
      sample … サンプル動画の YouTube ID（公開中の短い動画）。ページで流すのは、下の samples に入れたものだけ。
      全編の動画の ID は公式LINEの受講者向けなので、このページには書かない。
+     skill: true … 法定研修ではなく「スキルアップ研修」の動画（公式LINEの一覧の区分。一覧に札が付く）。
      confirm: true … 載せるかどうか協会に確認中（一覧に「確認中」の札が付き、冒頭の数には入れない）。
 */
 window.ZV_DATA = {
@@ -65,7 +66,11 @@ window.ZV_DATA = {
     { id: "yobo",     short: "介護予防",       name: "介護予防及び要介護度進行予防に関する研修",
       req: { tokutei: "○" } },
     { id: "setsugu",  short: "接遇",           name: "接遇に関する研修",
-      req: { houmon: "○" } }
+      req: { houmon: "○" } },
+    /* ここから下は、◎・○ のどちらの資料にも項目がないテーマ（req は空。対応表には出さない） */
+    { id: "harass",   short: "ハラスメント防止", name: "ハラスメント防止に関する研修", req: {} },
+    { id: "ict",      short: "ICT機器",        name: "ICT機器に関する研修", req: {} },
+    { id: "nyuyoku",  short: "入浴介助",       name: "入浴介助の基礎研修", req: {} }
   ],
 
   /* 講師。
@@ -103,7 +108,16 @@ window.ZV_DATA = {
       photo: "", license: "", career: "", message: "", check: "" },
     { id: "t10", name: "大関 美里", kana: "おおぜき みさと",
       role: "DASUケアLAB® 代表",
-      photo: "", license: "", career: "", message: "", check: "いまの肩書きを確認中" }
+      photo: "", license: "", career: "", message: "", check: "いまの肩書きを確認中" },
+    { id: "t11", name: "吉田 貴宏", kana: "よしだ たかひろ",
+      role: "社会福祉法人フラワー園 業務執行理事・統括",
+      photo: "", license: "", career: "", message: "", check: "" },
+    { id: "t12", name: "山本 有厳", kana: "",
+      role: "山本医院 院長",
+      photo: "", license: "医師", career: "", message: "", check: "ふりがな・もう1つの所属の正式名を確認中" },
+    { id: "t13", name: "曲 敏彰", kana: "まがり としあき",
+      role: "株式会社結の樹 地域福祉推進室 室長",
+      photo: "", license: "介護福祉士", career: "", message: "", check: "" }
   ],
 
   /* 「まずは、見てみる」に並べるサンプル（この順に並ぶ）。
@@ -116,23 +130,29 @@ window.ZV_DATA = {
     { sample: "98xXJgRKjhQ", img: "img/sample-ninchi.jpg" }
   ],
 
+  /* 公式LINEの動画一覧（19本・2026-12-19）と同じ順。長さは全編の動画で1本ずつ確認した。 */
   videos: [
-    /* いまの VIDEO ページに載っている10テーマ・11本（サンプルの題名は YouTube で照合済み 2026-12-18） */
+    /* サンプルがある動画（サンプルの題名は YouTube で照合済み 2026-12-18） */
     { topic: "ninchi",   title: "認知症の理解編",               min: 28, sec: 51, lecturer: "t1", sample: "98xXJgRKjhQ" },
-    { topic: "privacy",  title: "プライバシー編",               min: null, sec: null, lecturer: "t10", sample: "qK1CwSIiizw" },
+    { topic: "privacy",  title: "プライバシー編",               min: 15, sec: 18, lecturer: "t10", sample: "qK1CwSIiizw" },
     { topic: "setsugu",  title: "接遇編",                       min: 22, sec: 46, lecturer: "t1", sample: "hulAdo10upg" },
     { topic: "kosoku",   title: "身体拘束編 その1",             min: 8,  sec: 49, lecturer: "t2", sample: "-PQARpTcI64" },
-    { topic: "kosoku",   title: "身体拘束編 その2",             min: null, sec: null, lecturer: "t2", sample: "F7aVCr2IZwg" },
+    { topic: "kosoku",   title: "身体拘束編 その2",             min: 10, sec: 3,  lecturer: "t2", sample: "F7aVCr2IZwg" },
     { topic: "jiko",     title: "事故防止編",                   min: 13, sec: 23, lecturer: "t5", sample: "I0rJxeotk8c" },
-    { topic: "saigai",   title: "非常災害時の対応編",           min: null, sec: null, lecturer: "t5", sample: "DNIoZkiCj6I" },
-    { topic: "rinri",    title: "倫理・法令遵守編",             min: null, sec: null, lecturer: "t9", sample: "UcYJ7ecy8Lc" },
+    { topic: "saigai",   title: "非常災害時の対応編",           min: 18, sec: 3,  lecturer: "t5", sample: "DNIoZkiCj6I" },
+    { topic: "rinri",    title: "倫理・法令遵守編",             min: 15, sec: 37, lecturer: "t9", sample: "UcYJ7ecy8Lc" },
     { topic: "seishin",  title: "精神的ケア編",                 min: 13, sec: 12, lecturer: "t8", sample: "Bs55S1BHfUc" },
     { topic: "kansen",   title: "感染症と食中毒編",             min: 7,  sec: 25, lecturer: "t7", sample: "Z7u-w-To7sQ" },
-    { topic: "yobo",     title: "介護予防と要介護度進行予防編", min: null, sec: null, lecturer: "t8", sample: "Q2tBY-zRSds" },
+    { topic: "yobo",     title: "介護予防と要介護度進行予防編", min: 7,  sec: 44, lecturer: "t8", sample: "Q2tBY-zRSds" },
 
     /* サンプルがない動画 */
+    { topic: "harass",   title: "ハラスメント防止編",           min: 18, sec: 19, lecturer: "t11", sample: "" },
+    { topic: "terminal", title: "ターミナルケア編",             min: 14, sec: 4,  lecturer: "t12", sample: "" },
+    { topic: "iryo",     title: "医療編",                       min: 18, sec: 10, lecturer: "t12", sample: "" },
     { topic: "gyakutai", title: "虐待防止編",                   min: 11, sec: 41, lecturer: "t3", sample: "" },
-    { topic: "gyakutai", title: "虐待防止編 part2",             min: 12, sec: 53, lecturer: "t4", sample: "" },
-    { topic: "jiko",     title: "事故防止編 part2",             min: 8,  sec: 47, lecturer: "t6", sample: "" }
+    { topic: "ict",      title: "ICT機器編",                    min: 11, sec: 32, lecturer: "t3", sample: "", skill: true },
+    { topic: "nyuyoku",  title: "入浴介助の基礎編",             min: 14, sec: 41, lecturer: "t13", sample: "", skill: true },
+    { topic: "jiko",     title: "事故防止編 part2",             min: 8,  sec: 47, lecturer: "t6", sample: "" },
+    { topic: "gyakutai", title: "虐待防止編 part2",             min: 12, sec: 53, lecturer: "t4", sample: "" }
   ]
 };

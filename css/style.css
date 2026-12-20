@@ -363,6 +363,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .tvideos__theme{font-size:.875rem;font-weight:700;color:#fff;background:var(--ink);border-radius:4px;padding:2px 8px;white-space:nowrap}
 .tvideos__title{font-weight:700}
 .tvideos__time{grid-column:2;font-size:.875rem;color:var(--ink-3)}
+@media (max-width:359px){.tvideos li{grid-template-columns:1fr;justify-items:start;gap:4px 0}.tvideos__time{grid-column:auto}}
 @media (min-width:768px){.tvideos li{grid-template-columns:auto 1fr auto}.tvideos__time{grid-column:auto}}
 .tcard__prof{margin-top:24px;display:grid;gap:8px}
 .tcard__prof div{display:grid;grid-template-columns:4em 1fr;gap:16px}

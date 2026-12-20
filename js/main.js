@@ -116,6 +116,7 @@
     if (t.plan && t.plan[state.s]) out += '<span class="vbadge vbadge--plan">令和9年度から義務の案</span>';
     return out;
   }
+  var skillTag = function (v) { return v.skill ? '<span class="vbadge vbadge--rec">スキルアップ研修</span>' : ""; };
   var confirmTag = function (v) { return v.confirm ? '<span class="vbadge vbadge--tbd">載せるか確認中</span>' : ""; };
 
   /* 一覧の1行（番号・題名・講師・長さ） */
@@ -124,7 +125,7 @@
       return '<li><span class="toc__no" aria-hidden="true">' + pad(start + i + 1) + "</span>" +
         '<span class="toc__main"><b>' + esc(v.title) + "</b>" +
         '<span class="toc__sub">講師：' + lecName(v) + "</span>" +
-        '<span class="toc__badges">' + reqBadge(topicById[v.topic]) + confirmTag(v) + "</span></span>" +
+        '<span class="toc__badges">' + reqBadge(topicById[v.topic]) + skillTag(v) + confirmTag(v) + "</span></span>" +
         '<span class="toc__time"><span class="sr-only">全編の長さ </span>' + timeJa(v) + "</span></li>";
     }).join("") + "</ul>";
   };
@@ -183,7 +184,7 @@
     $("#toc").innerHTML = (p.needed ? '<h4 class="toc__h">必要な研修の動画<small>' + p.videos.length + "本</small></h4>" : "") +
       tocHtml(p.videos, 0) +
       (p.others.length
-        ? '<h4 class="toc__h">あわせて見たい動画<small>' + esc(serviceById[state.s].short) + "の対象ではないテーマ・" + p.others.length + "本</small></h4>" +
+        ? '<h4 class="toc__h">あわせて見たい動画<small>上の項目のほかのテーマ・' + p.others.length + "本</small></h4>" +
           tocHtml(p.others, p.videos.length)
         : "");
 
@@ -212,6 +213,7 @@
     head += '<th scope="col">動画</th></tr></thead>';
     var body = "<tbody>";
     D.topics.forEach(function (t) {
+      if (!Object.keys(t.req).length) return; /* 国の資料に項目がないテーマは、対応表に出さない */
       body += '<tr><th scope="row">' + esc(t.short) + "</th>";
       D.services.forEach(function (s) {
         var r = t.req[s.id] || "";
@@ -300,9 +302,8 @@
   if (tl) {
     tl.innerHTML = (D.lecturers || []).map(function (t) {
       var themes = [];
-      D.videos.forEach(function (v) {
-        var sh = topicById[v.topic].short;
-        if (v.lecturer === t.id && themes.indexOf(sh) < 0) themes.push(sh);
+      D.topics.forEach(function (x) { /* 講師紹介のページと同じ、研修項目の順 */
+        if (videosOfTopic(x.id).some(function (v) { return v.lecturer === t.id; })) themes.push(x.short);
       });
       var img = t.photo
         ? '<img class="teachers__img" src="' + esc(t.photo) + '" alt="" width="320" height="320" loading="lazy" decoding="async">'
