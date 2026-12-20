@@ -30,12 +30,6 @@
     list.forEach(function (v) { if (known(v)) sec += secOf(v); else unknown++; });
     return { text: hm(sec), sec: sec, unknown: unknown };
   };
-  /* まとめの大きい数字用（例：2時間41分 → 「2<small>時間</small>41<small>分</small>」） */
-  var hmBig = function (total) {
-    var m = Math.round(total / 60), h = Math.floor(m / 60);
-    m = m % 60;
-    return (h ? h + "<small>時間</small>" : "") + m + "<small>分</small>";
-  };
 
   /* 講師（名前が決まっていれば講師紹介のページへのリンク） */
   var lecById = {};
@@ -108,98 +102,61 @@
     return { videos: of(needed), others: of(rest), needed: needed, plan: plan, missing: missing };
   }
 
-  function reqBadge(t) {
-    if (state.s === "all") return "";
-    var r = t.req[state.s], out = "";
-    if (r === "◎") out += '<span class="vbadge vbadge--must">◎ 義務</span>';
-    if (r === "○") out += '<span class="vbadge vbadge--rec">○ 情報公表の項目</span>';
-    if (t.plan && t.plan[state.s]) out += '<span class="vbadge vbadge--plan">令和9年度から義務の案</span>';
-    return out;
-  }
-  var dutyTag = function (t) { return t.duty ? '<span class="vbadge vbadge--rec">' + esc(t.duty) + "</span>" : ""; };
-  var skillTag = function (v) { return v.skill ? '<span class="vbadge vbadge--rec">スキルアップ研修</span>' : ""; };
-  var confirmTag = function (v) { return v.confirm ? '<span class="vbadge vbadge--tbd">載せるか確認中</span>' : ""; };
-
-  /* 一覧の1行（番号・題名・講師・長さ） */
-  var tocHtml = function (list, start) {
-    return '<ul class="toc__list">' + list.map(function (v, i) {
-      return '<li><span class="toc__no" aria-hidden="true">' + pad(start + i + 1) + "</span>" +
-        '<span class="toc__main"><b>' + esc(v.title) + "</b>" +
-        '<span class="toc__sub">講師：' + lecName(v) + "</span>" +
-        '<span class="toc__badges">' + reqBadge(topicById[v.topic]) + dutyTag(topicById[v.topic]) + skillTag(v) + confirmTag(v) + "</span></span>" +
-        '<span class="toc__time"><span class="sr-only">全編の長さ </span>' + timeJa(v) + "</span></li>";
-    }).join("") + "</ul>";
+  /* 一覧の1行（題名・講師・長さ）。札は使わず、まとまりの見出しで区分を伝える */
+  var noteOf = function (v, first) {
+    var t = topicById[v.topic], out = [];
+    if (first && state.s !== "all" && t.plan && t.plan[state.s] && t.req[state.s] !== "◎") out.push("令和9年度から義務にする案が出ています");
+    if (t.duty) out.push(esc(t.duty));
+    if (v.skill) out.push("スキルアップ研修");
+    return out.length ? '<small class="row__note">' + out.join("・") + "</small>" : "";
   };
+  var rowHtml = function (v, i, list) {
+    var first = !i || list[i - 1].topic !== v.topic;
+    return '<li class="row">' + faceHtml(v.lecturer) + '<span class="row__main"><span class="row__t">' + esc(v.title) + (v.confirm ? TBD("（載せるか確認中）") : "") + "</span>" +
+      '<span class="row__who"><small>講師</small>' + lecName(v) + "</span>" + noteOf(v, first) + "</span>" +
+      '<span class="row__time"><span class="sr-only">全編の長さ </span>' + timeJa(v) + "</span></li>";
+  };
+  var faceHtml = function (id) {
+    var t = D.lecturers.filter(function (x) { return x.id === id; })[0];
+    return t && t.photo ? '<img class="face" src="' + esc(t.photo) + '" alt="" width="64" height="64" loading="lazy" decoding="async">' : '<span class="face face--none" aria-hidden="true"></span>';
+  };
+  var noneHtml = function (t) {
+    return '<li class="row row--none"><span class="face face--none" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 18v12l10-6z" fill="currentColor"/></svg></span>' +
+      '<span class="row__main"><span class="row__t">' + esc(t.short) + '</span><span class="row__who">動画はまだありません</span></span></li>';
+  };
+  var groupHtml = function (title, count, often, note, videos, missing) {
+    return '<section class="panel"><div class="panel__h"><h4>' + title + "<small>" + count + "</small></h4>" + (often ? '<b class="often">' + often + "</b>" : "") + (note ? "<p>" + note + "</p>" : "") +
+      '</div><ul class="panel__list">' + videos.map(rowHtml).join("") + (missing || []).map(noneHtml).join("") + "</ul></section>";
+  };
+
+  /* 特徴の絵：講師の顔と、テーマの名前（どちらもデータから作る） */
+  $("#feat-faces").innerHTML = D.lecturers.filter(function (t) { return t.photo; }).map(function (t) { return faceHtml(t.id); }).join("");
+  $("#feat-topics").innerHTML = officialTopics.slice().sort(function (a, b) { return b.short.length - a.short.length; }).map(function (t, i, l) { return i % 2 ? l[l.length - 1 - (i - 1) / 2] : l[i / 2]; }).map(function (t) { return "<span>" + esc(t.short) + "</span>"; }).join("");
 
   function render() {
     $$(".chip", chips).forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === state.s));
     });
 
-    var p = pick();
-    var tt = total(p.videos);
-    var timeLine = "合計 <b>" + tt.text + "</b>" + (tt.unknown ? "（ほかに長さを確認中の動画が" + tt.unknown + "本）" : "");
-
-    /* まとめの枠 */
-    var sm = $("#summary");
+    var p = pick(), tt = total(p.videos), sm = $("#summary"), toc = $("#toc");
     if (!p.needed) {
-      sm.innerHTML =
-        '<p class="summary__h">公開中の動画（すべて）</p>' +
-        '<div class="summary__nums">' +
-        "<div><b>" + officialTopics.length + "<small>テーマ</small></b><span>研修のテーマ</span></div>" +
-        "<div><b>" + official.length + "<small>本</small></b><span>動画</span></div>" +
-        (pending
-          ? "<div><b>" + pending + "<small>本</small></b><span>載せるか確認中</span></div>"
-          : "<div><b>" + hmBig(tt.sec) + "</b><span>合計の時間</span></div>") +
-        "</div>" +
-        '<p class="summary__txt">' + timeLine + "です。</p>";
+      sm.innerHTML = "";
+      toc.innerHTML = groupHtml("すべての動画", official.length + "本", "", officialTopics.length + "テーマ、合計" + tt.text + "です。", p.videos);
     } else {
-      var sv = serviceById[state.s];
       var covered = p.needed.length - p.missing.length;
-      var must = p.needed.filter(function (x) { return x.req[state.s] === "◎"; }).length;
-      var pub = p.needed.length - must;
-      var rule = "<b>◎ 義務</b>は" + (isVisit(state.s)
-        ? "<b>年1回以上</b>（虐待防止は、新しく採用したときにも必ず）。"
-        : "<b>年2回以上</b>で、新しく採用したときにも行います。") +
-        "<b>○ 情報公表の項目</b>は、研修の実施記録を国の「介護サービス情報の公表」で報告・公表する項目です。";
-      var planTxt = p.plan.length
-        ? '<p class="summary__plan">令和9年度から、' + p.plan.map(function (t) { return esc(t.short); }).join("・") +
-          "の研修も義務にする案が出ています（2026年12月時点・パブリックコメント中）。</p>"
-        : "";
-      var nConfirm = p.videos.filter(function (v) { return v.confirm; }).length;
-      sm.innerHTML =
-        '<p class="summary__h">' + esc(sv.name) + "で必要な研修" +
-        "<small>◎ 義務 " + must + "項目・○ 情報公表の項目 " + pub + "項目</small></p>" +
-        '<div class="summary__nums">' +
-        "<div><b>" + p.needed.length + "<small>項目</small></b><span>必要な研修</span></div>" +
-        "<div><b>" + covered + "<small>項目</small></b><span>動画あり</span></div>" +
-        "<div><b>" + p.videos.length + "<small>本</small></b><span>見る動画</span></div>" +
-        "</div>" +
-        '<p class="summary__txt">このページの動画で受講できるのは <b>' + covered + "項目・" + p.videos.length + "本</b>、" + timeLine + "です。" +
-        (nConfirm ? TBD("（このうち" + nConfirm + "本は、載せるか確認中の動画です）") : "") + "</p>" +
-        '<p class="summary__rule">' + rule + "</p>" + planTxt +
-        '<p class="summary__src">出典：厚生労働省の運営基準・解釈通知（◎）、「介護サービス情報の公表」制度の運営情報調査票 令和8年度版（○）。くわしくは下の対応表へ。</p>';
-    }
-
-    /* 全動画の一覧 */
-    $("#toc").innerHTML = (p.needed ? '<h4 class="toc__h">必要な研修の動画<small>' + p.videos.length + "本</small></h4>" : "") +
-      tocHtml(p.videos, 0) +
-      (p.others.length
-        ? '<h4 class="toc__h">あわせて見たい動画<small>上の項目のほかのテーマ・' + p.others.length + "本</small></h4>" +
-          tocHtml(p.others, p.videos.length)
-        : "");
-
-    /* 動画がまだない研修 */
-    var ms = $("#missing");
-    if (p.missing.length) {
-      ms.hidden = false;
-      ms.innerHTML = "<h3>動画がまだない研修（" + p.missing.length + "項目）</h3>" +
-        "<p>いまは動画がありません。動画は順次追加します。</p><ul>" +
-        p.missing.map(function (x) { return "<li><b>" + x.req[state.s] + "</b>" + esc(x.short) + "</li>"; }).join("") +
-        "</ul>";
-    } else {
-      ms.hidden = true;
-      ms.innerHTML = "";
+      sm.innerHTML = '<p class="answer">' + esc(serviceById[state.s].name) + "で必要な研修は、<span>" + p.needed.length + "項目。</span></p>" +
+        "<p>" + (p.missing.length ? "このうち" + covered + "項目を、" : "すべてを、") + p.videos.length + "本・" + tt.text + "の動画で受講できます。</p>";
+      var by = function (mark) {
+        var f = function (t) { return t.req[state.s] === mark; };
+        return { n: p.needed.filter(f).length, v: p.videos.filter(function (v) { return f(topicById[v.topic]); }), m: p.missing.filter(f) };
+      };
+      var must = by("◎"), pub = by("○");
+      toc.innerHTML =
+        groupHtml("義務の研修", must.n + "項目", isVisit(state.s) ? "年1回以上" : "年2回以上", isVisit(state.s)
+          ? "虐待防止は、新しく採用したときにも必ず行います。"
+          : "新しく採用したときにも行います。", must.v, must.m) +
+        groupHtml("情報公表の項目", pub.n + "項目", "", "国の「介護サービス情報の公表」で、研修の実施記録を報告・公表する項目です。", pub.v, pub.m) +
+        (p.others.length ? groupHtml("あわせて見たい動画", p.others.length + "本", "", "", p.others) : "");
     }
 
     renderMatrix();
@@ -275,30 +232,7 @@
   dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
   dlg.addEventListener("close", function () { $("#player-body").innerHTML = ""; });
 
-  /* ---------- ヘッダーの線・下に固定するボタン ---------- */
-  var header = $(".site-header");
-  var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  /* スマホの固定ボタン：ページの中の「友だち追加で受講する」が見えている間は出さない（同じボタンが2つ並ばないように） */
-  var sticky = $("#sticky-cta");
-  if ("IntersectionObserver" in window && sticky) {
-    var seen = {};
-    var targets = [$(".hero__cta"), $(".cta-band"), $(".site-footer")].concat($$('main .btn[href*="lin.ee"]'));
-    var io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { seen[targets.indexOf(en.target)] = en.isIntersecting; });
-      var on = !targets.some(function (t, i) { return seen[i]; });
-      sticky.classList.toggle("is-on", on);
-      sticky.setAttribute("aria-hidden", String(!on));
-      var a = sticky.querySelector("a");
-      if (a) a.tabIndex = on ? 0 : -1;
-    });
-    targets.forEach(function (t) { if (t) io.observe(t); });
-  }
-
-  /* ---------- フッターの年（自動） ---------- */
-  /* 講師の欄（トップ）：講師ごとに写真・名前・担当テーマ */
+  /* ---------- 講師の欄（トップ）：講師ごとに写真・名前・担当テーマ ---------- */
   var tl = $("#teachers-list");
   if (tl) {
     tl.innerHTML = (D.lecturers || []).map(function (t) {
@@ -315,6 +249,7 @@
     }).join("");
   }
 
+  /* ---------- フッターの年（自動） ---------- */
   var y = $("#year");
   if (y) y.textContent = new Date().getFullYear();
 

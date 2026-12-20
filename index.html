@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Roboto:ital,wght@1,700;1,800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261220d">
+<link rel="stylesheet" href="css/style.css?v=20261220e">
 <!-- 確認用の合言葉（公開時はこのブロックと .pv-gate・.pv-bar を消す） -->
 <script>(function(){var ok=false;try{ok=localStorage.getItem("zv-preview")==="0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c"}catch(e){}if(!ok)document.documentElement.classList.add("pv-locked")})()</script>
 </head>
@@ -48,7 +48,7 @@
         <li><a href="#contact">お問い合わせ</a></li>
       </ul>
     </nav>
-    <a class="btn btn--fill header-cta" href="https://lin.ee/VheIa7m" target="_blank" rel="noopener"><span class="line-mark" aria-hidden="true">LINE</span>受講する</a>
+    <a class="btn btn--fill header-cta" href="https://lin.ee/VheIa7m" target="_blank" rel="noopener"><span class="line-mark" aria-hidden="true">LINE</span><span><span class="header-cta__pre">友だち追加で</span>受講する</span></a>
   </div>
 </header>
 
@@ -82,7 +82,7 @@
     <div class="wrap about">
       <div class="about__txt">
         <div class="sec-head">
-          <p class="sec-no en" aria-hidden="true">01</p>
+          <p class="sec-no en" aria-hidden="true">About</p>
           <h2 id="about-h">サービス概要</h2>
         </div>
         <p>「動画で学ぼう！法定研修」は、介護職員に求められる法定研修の内容を、分かりやすく解説した動画のシリーズです。YouTubeで配信しているので、スマホやパソコンから、空いた時間に受講できます。</p>
@@ -97,17 +97,17 @@
 
   <!-- ② こんな悩みに -->
   <section class="sec sec--pale" id="worry" aria-labelledby="worry-h">
-    <div class="wrap">
+    <div class="wrap split">
       <div class="sec-head">
-        <p class="sec-no en" aria-hidden="true">02</p>
+        <p class="sec-no en" aria-hidden="true">Concerns</p>
         <h2 id="worry-h">こんな悩みに</h2>
+        <p class="worry__a">その悩みに、<em>動画</em>で応えます。</p>
       </div>
       <ul class="worry">
-        <li><span class="worry__q" aria-hidden="true">？</span><h3>研修の時間がとれない</h3><p>人手が足りず、職員を集めて研修を開くのがむずかしい。</p></li>
-        <li><span class="worry__q" aria-hidden="true">？</span><h3>外部の研修は負担が大きい</h3><p>受講料や移動の時間、そのあいだのシフトの穴うめが重い。</p></li>
-        <li><span class="worry__q" aria-hidden="true">？</span><h3>教えられる人がいない</h3><p>法定研修の内容を、そろえて教えられる人が事業所の中にいない。</p></li>
+        <li><h3>研修の<mark>時間</mark>がとれない</h3><p>人手が足りず、職員を集めて研修を開くのがむずかしい。</p></li>
+        <li><h3>外部の研修は<mark>負担</mark>が大きい</h3><p>受講料や移動の時間、そのあいだのシフトの穴うめが重い。</p></li>
+        <li><h3><mark>教えられる人</mark>がいない</h3><p>法定研修の内容を、そろえて教えられる人が事業所の中にいない。</p></li>
       </ul>
-      <p class="worry__a">その悩みに、<em>動画</em>で応えます。</p>
     </div>
   </section>
 
@@ -115,24 +115,27 @@
   <section class="sec" id="feature" aria-labelledby="feature-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no en" aria-hidden="true">03</p>
+        <p class="sec-no en" aria-hidden="true">Features</p>
         <h2 id="feature-h">特徴</h2>
       </div>
       <ol class="feature">
         <li>
           <p class="feature__no en" aria-hidden="true">1</p>
+          <div class="feat" aria-hidden="true"><span class="phone"><img src="img/sample-privacy.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><i></i></span></div>
           <h3>いつでも、どこでも</h3>
           <p>YouTubeで配信しています。休憩時間や自宅でも、スマホから見られます。</p>
         </li>
         <li>
           <p class="feature__no en" aria-hidden="true">2</p>
+          <div class="feat" aria-hidden="true"><div class="faces" id="feat-faces"></div></div>
           <h3>現場の専門家が講師</h3>
           <p>介護の第一線で活躍する専門家が講師です。現場ですぐに使える知識をお伝えします。</p>
         </li>
         <li>
           <p class="feature__no en" aria-hidden="true">3</p>
+          <div class="feat" aria-hidden="true"><div class="tags" id="feat-topics"></div></div>
           <h3><span data-count="topics">0</span>テーマに対応・順次追加中</h3>
-          <p>運営基準で義務の研修（虐待防止・身体拘束・事故防止・感染症など）と、国の情報公表で確認される研修（認知症ケア・プライバシー保護・倫理など）に対応しています。動画は順次追加しています。</p>
+          <p>運営基準で義務の研修と、国の情報公表で確認される研修に対応しています。動画は順次追加しています。</p>
         </li>
       </ol>
     </div>
@@ -142,32 +145,32 @@
   <section class="sec sec--pale" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no en" aria-hidden="true">04</p>
+        <p class="sec-no en" aria-hidden="true">Flow</p>
         <h2 id="how-h">受講方法</h2>
         <p>公式LINEを友だち追加するだけで、受講できます。</p>
       </div>
       <ol class="steps">
         <li>
-          <p class="steps__no en" aria-hidden="true">STEP 1</p>
           <span class="steps__icon" aria-hidden="true">
             <svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 42c2-9 9-13 16-13s14 4 16 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M38 6v10M33 11h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
           </span>
+          <p class="steps__no en" aria-hidden="true">Step 01</p>
           <h3>公式LINEを友だち追加</h3>
           <p>下のボタンから、全国介護支援協会の公式LINEを友だち追加します。</p>
         </li>
         <li>
-          <p class="steps__no en" aria-hidden="true">STEP 2</p>
           <span class="steps__icon" aria-hidden="true">
             <svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 35l-4 7 10-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 19h20M14 26h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
           </span>
+          <p class="steps__no en" aria-hidden="true">Step 02</p>
           <h3>届いたメッセージから動画一覧へ</h3>
           <p>友だち追加をすると、メッセージが届きます。メッセージから、動画の一覧を開きます。</p>
         </li>
         <li>
-          <p class="steps__no en" aria-hidden="true">STEP 3</p>
           <span class="steps__icon" aria-hidden="true">
             <svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 18v12l10-6z" fill="currentColor"/></svg>
           </span>
+          <p class="steps__no en" aria-hidden="true">Step 03</p>
           <h3>見たい動画を視聴</h3>
           <p>必要な研修の動画を選んで、視聴します。</p>
         </li>
@@ -183,7 +186,7 @@
   <section class="sec" id="list" aria-labelledby="list-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no en" aria-hidden="true">05</p>
+        <p class="sec-no en" aria-hidden="true">Videos</p>
         <h2 id="list-h">動画一覧</h2>
       </div>
       <div class="list__bar">
@@ -202,7 +205,10 @@
         <p>続きは、公式LINEで。<br>全<span data-count="videos">19</span>本を見られます。</p>
         <a class="btn btn--fill btn--lg" href="https://lin.ee/VheIa7m" target="_blank" rel="noopener"><span class="line-mark" aria-hidden="true">LINE</span>友だち追加で受講する</a>
       </div>
+    </div>
 
+    <div class="list__band">
+      <div class="wrap">
       <h3 class="list__h">全<span data-count="videos">19</span>本の一覧<small>サービスの種類を選ぶと、その事業所で必要な研修と、見る動画にしぼりこめます。</small></h3>
 
       <div class="filter" role="group" aria-label="サービスの種類で絞り込む">
@@ -213,8 +219,6 @@
       <div class="summary" id="summary" aria-live="polite"></div>
 
       <div class="toc" id="toc"></div>
-
-      <div class="missing" id="missing" hidden></div>
 
       <details class="matrix">
         <summary><span>研修項目とサービスの対応表を見る</span><span class="matrix__icon" aria-hidden="true"></span></summary>
@@ -242,13 +246,14 @@
         </div>
       </details>
     </div>
+    </div>
   </section>
 
   <!-- ⑥ 講師（くわしくは teachers.html） -->
-  <section class="sec sec--pale" id="teachers" aria-labelledby="teachers-h">
+  <section class="sec" id="teachers" aria-labelledby="teachers-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no en" aria-hidden="true">06</p>
+        <p class="sec-no en" aria-hidden="true">Teachers</p>
         <h2 id="teachers-h">講師</h2>
         <p>介護の現場を知る講師が、それぞれの研修を担当しています。</p>
       </div>
@@ -259,11 +264,11 @@
   </section>
 
   <!-- ⑦ お問い合わせ -->
-  <section class="sec" id="contact" aria-labelledby="contact-h">
+  <section class="sec sec--pale" id="contact" aria-labelledby="contact-h">
     <div class="wrap contact">
       <div class="contact__info">
         <div class="sec-head">
-          <p class="sec-no en" aria-hidden="true">07</p>
+          <p class="sec-no en" aria-hidden="true">Contact</p>
           <h2 id="contact-h">お問い合わせ</h2>
         </div>
         <dl class="dl">
@@ -314,8 +319,9 @@
   </div>
 </dialog>
 
-<script src="data/videos.js?v=20261220d"></script>
-<script src="js/main.js?v=20261220d"></script>
-<script src="js/gate.js?v=20261220d"></script>
+<script src="data/videos.js?v=20261220e"></script>
+<script src="js/main.js?v=20261220e"></script>
+<script src="js/cta.js?v=20261220e"></script>
+<script src="js/gate.js?v=20261220e"></script>
 </body>
 </html>

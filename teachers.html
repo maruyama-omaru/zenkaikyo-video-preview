@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Roboto:ital,wght@1,700;1,800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261220d">
+<link rel="stylesheet" href="css/style.css?v=20261220e">
 <!-- 確認用の合言葉（公開時はこのブロックと .pv-gate・.pv-bar を消す） -->
 <script>(function(){var ok=false;try{ok=localStorage.getItem("zv-preview")==="0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c"}catch(e){}if(!ok)document.documentElement.classList.add("pv-locked")})()</script>
 </head>
@@ -43,7 +43,7 @@
         <li><a href="index.html#contact">お問い合わせ</a></li>
       </ul>
     </nav>
-    <a class="btn btn--fill header-cta" href="https://lin.ee/VheIa7m" target="_blank" rel="noopener"><span class="line-mark" aria-hidden="true">LINE</span>受講する</a>
+    <a class="btn btn--fill header-cta" href="https://lin.ee/VheIa7m" target="_blank" rel="noopener"><span class="line-mark" aria-hidden="true">LINE</span><span><span class="header-cta__pre">友だち追加で</span>受講する</span></a>
   </div>
 </header>
 
@@ -85,8 +85,14 @@
   </div>
 </footer>
 
-<script src="data/videos.js?v=20261220d"></script>
-<script src="js/teachers.js?v=20261220d"></script>
-<script src="js/gate.js?v=20261220d"></script>
+<!-- スマホ：画面の下に固定するボタン -->
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+  <a class="btn btn--fill btn--block" href="https://lin.ee/VheIa7m" target="_blank" rel="noopener" tabindex="-1"><span class="line-mark" aria-hidden="true">LINE</span>友だち追加で受講する</a>
+</div>
+
+<script src="data/videos.js?v=20261220e"></script>
+<script src="js/teachers.js?v=20261220e"></script>
+<script src="js/cta.js?v=20261220e"></script>
+<script src="js/gate.js?v=20261220e"></script>
 </body>
 </html>
