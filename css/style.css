@@ -377,7 +377,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 /* トップの講師欄（データから作る） */
 .teachers a.teachers__link{display:block;text-decoration:none;color:inherit}
 .teachers__theme{margin-top:4px;font-size:.875rem;color:var(--ink-2)}
-.teachers__img{display:block;width:100%;max-width:160px;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.teachers__img{display:block;width:100%;max-width:160px;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 15%}
 .teachers__more{margin-top:32px}
 
 .cta-band{background:var(--accent);color:#fff;padding:64px 0}
