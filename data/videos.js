@@ -125,11 +125,12 @@ window.ZV_DATA = {
   /* 「まずは、見てみる」に並べるサンプル（この順に並ぶ）。
      sample … videos の sample と同じ ID ／ img … サムネイル（16:9・640×360） */
   samples: [
-    { sample: "UcYJ7ecy8Lc", img: "img/sample-rinri.jpg" },
-    { sample: "-PQARpTcI64", img: "img/sample-kosoku1.jpg" },
     { sample: "qK1CwSIiizw", img: "img/sample-privacy.jpg" },
+    { sample: "j4o-AwV-Xd0", img: "img/sample-harass.jpg" },
     { sample: "Bs55S1BHfUc", img: "img/sample-seishin.jpg" },
-    { sample: "98xXJgRKjhQ", img: "img/sample-ninchi.jpg" }
+    { sample: "-PQARpTcI64", img: "img/sample-kosoku1.jpg" },
+    { sample: "98xXJgRKjhQ", img: "img/sample-ninchi.jpg" },
+    { sample: "UcYJ7ecy8Lc", img: "img/sample-rinri.jpg" }
   ],
 
   /* 公式LINEの動画一覧（19本・2026-12-19）と同じ順。長さは全編の動画で1本ずつ確認した。 */
@@ -148,7 +149,7 @@ window.ZV_DATA = {
     { topic: "yobo",     title: "介護予防と要介護度進行予防編", min: 7,  sec: 44, lecturer: "t8", sample: "Q2tBY-zRSds" },
 
     /* サンプルがない動画 */
-    { topic: "harass",   title: "ハラスメント防止編",           min: 18, sec: 19, lecturer: "t11", sample: "" },
+    { topic: "harass",   title: "ハラスメント防止編",           min: 18, sec: 19, lecturer: "t11", sample: "j4o-AwV-Xd0" },
     { topic: "terminal", title: "ターミナルケア編",             min: 14, sec: 4,  lecturer: "t12", sample: "" },
     { topic: "iryo",     title: "医療編",                       min: 18, sec: 10, lecturer: "t12", sample: "" },
     { topic: "gyakutai", title: "虐待防止編",                   min: 11, sec: 41, lecturer: "t3", sample: "" },
