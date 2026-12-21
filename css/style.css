@@ -112,6 +112,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .hero__facts b{font-family:"Roboto",sans-serif;font-style:italic;font-weight:800;font-size:1.5rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
 .hero__facts span{font-size:.9375rem}
 .hero__note{margin-top:8px;font-size:.875rem}
+/* 研修後レポートのひな形（目立たせる・受講方法の説明へ飛ぶ） */
+.hero__report{display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:12px 24px 12px 12px;border-radius:var(--r);background:var(--accent-pale);border:1px solid var(--accent-line);color:var(--ink);text-decoration:none;transition:background-color .2s}
+.hero__report:hover{background:#fbdde5}
+.hero__report-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff}
+.hero__report-icon svg{width:26px;height:26px}
+.hero__report b{display:block;font-size:1rem;font-weight:700;line-height:1.5}
+.hero__report small{display:block;font-size:.8125rem;color:var(--ink-2);line-height:1.5}
 .hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:24px}
 @media (min-width:768px){
   .hero{padding:48px 0 96px}
@@ -349,6 +356,14 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   .steps__no{margin-top:16px}
   .steps li:not(:last-child)::after{left:88px;right:-16px;top:35px;bottom:auto;border-left:0;border-top:2px dashed var(--accent-line)}
 }
+.report{display:grid;gap:16px;margin-top:48px;padding:24px;background:#fff;border:2px solid var(--accent-line);border-radius:var(--r-panel);scroll-margin-top:96px}
+.report__icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff}
+.report__icon svg{width:36px;height:36px}
+.report__label{color:var(--accent);font-size:.875rem;font-weight:700}
+.report h3{margin-top:4px;font-size:1.375rem;font-weight:900;line-height:1.4}
+.report p:not(.report__label){margin-top:8px;color:var(--ink-2)}
+.report p.report__note{font-size:.875rem;color:var(--ink-3)}
+@media (min-width:768px){.report{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:32px;padding:32px 40px}.report__icon{width:88px;height:88px}.report__icon svg{width:48px;height:48px}}
 .how__cta{display:grid;justify-items:start;gap:8px;margin-top:32px}
 .how__cta .tbd{font-size:.875rem}
 
