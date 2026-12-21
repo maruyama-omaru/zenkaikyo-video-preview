@@ -77,50 +77,52 @@ window.ZV_DATA = {
   ],
 
   /* 講師。
+     名前・肩書き・写真は、動画の中の情報（名前の字幕・自己紹介・画面）をもとに載せる（2026-12-21 協会の確認）。
      肩書きは、いまのもの（令和8年4月からの体制）。動画の収録時とちがうことがある。
+     資格・経歴・ひとことは載せない（同じく協会の確認）。
      check … まだ確かめられていないこと。講師紹介のページに「確認中」の印で出る。確かめたら空欄にする。
      photo は img/ に置いた写真のパス（3:4 の縦長）。空欄なら「写真準備中」の枠が出る。
      動画の lecturer にこの id を入れると、講師紹介のページに「担当している動画」として自動で並ぶ。 */
   lecturers: [
     { id: "t1", name: "上本 純也", kana: "うえもと じゅんや",
       role: "社会福祉法人フラワー園 施設ゼネラルマネージャー（特別養護老人ホームフラワー園・特別養護老人ホームあんのん 事業所長）",
-      photo: "img/teacher-t1.jpg", license: "", career: "", message: "", check: "" },
+      photo: "img/teacher-t1.jpg", check: "" },
     { id: "t2", name: "三浦 有貴", kana: "みうら ゆき",
       role: "社会福祉法人フラワー園 在宅ゼネラルマネージャー（デイサービスセンター西日置フラワー園・まちあい処〜おかってDAY〜 事業所長）",
-      photo: "img/teacher-t2.jpg", license: "", career: "", message: "", check: "" },
+      photo: "img/teacher-t2.jpg", check: "" },
     { id: "t3", name: "服部 聖", kana: "はっとり さとし",
       role: "社会福祉法人フラワー園 特別養護老人ホームフラワー園 介護リーダー",
-      photo: "img/teacher-t3.jpg", license: "介護福祉士", career: "", message: "", check: "ふりがなを確認中" },
+      photo: "img/teacher-t3.jpg", check: "" },
     { id: "t4", name: "鯉江 礼子", kana: "こいえ あやこ",
       role: "社会福祉法人フラワー園 デイサービスセンター西日置フラワー園 主任生活相談員",
-      photo: "img/teacher-t4.jpg", license: "", career: "", message: "", check: "" },
+      photo: "img/teacher-t4.jpg", check: "" },
     { id: "t5", name: "大道 陽介", kana: "おおみち ようすけ",
       role: "社会福祉法人フラワー園 特別養護老人ホームあんのん（動画の収録時）",
-      photo: "img/teacher-t5.jpg", license: "", career: "", message: "", check: "いまの所属・肩書きを確認中" },
+      photo: "img/teacher-t5.jpg", check: "" },
     { id: "t6", name: "山﨑 朱美", kana: "やまざき あけみ",
       role: "社会福祉法人フラワー園 まちあい処〜おかってDAY〜 介護職員",
-      photo: "img/teacher-t6.jpg", license: "介護福祉士", career: "", message: "", check: "" },
+      photo: "img/teacher-t6.jpg", check: "" },
     { id: "t7", name: "菅谷 由布子", kana: "すがや ゆうこ",
       role: "社会福祉法人フラワー園 特別養護老人ホームあんのん",
-      photo: "img/teacher-t7.jpg", license: "", career: "", message: "", check: "肩書きを確認中" },
+      photo: "img/teacher-t7.jpg", check: "" },
     { id: "t8", name: "高岡 里帆", kana: "たかおか りほ",
       role: "社会福祉法人フラワー園 ケアハウスほっとはっと 生活相談員",
-      photo: "img/teacher-t8.jpg", license: "作業療法士", career: "", message: "", check: "" },
+      photo: "img/teacher-t8.jpg", check: "" },
     { id: "t9", name: "丸山 隼人", kana: "まるやま はやと",
       role: "株式会社結の樹 代表取締役",
-      photo: "img/teacher-t9.jpg", license: "", career: "", message: "", check: "" },
+      photo: "img/teacher-t9.jpg", check: "" },
     { id: "t10", name: "大関 美里", kana: "おおぜき みさと",
       role: "DASUケアLAB® 代表",
-      photo: "img/teacher-t10.jpg", license: "", career: "", message: "", check: "いまの肩書きを確認中" },
+      photo: "img/teacher-t10.jpg", check: "" },
     { id: "t11", name: "吉田 貴宏", kana: "よしだ たかひろ",
       role: "社会福祉法人フラワー園 業務執行理事・統括",
-      photo: "img/teacher-t11.jpg", license: "", career: "", message: "", check: "" },
+      photo: "img/teacher-t11.jpg", check: "" },
     { id: "t12", name: "山本 有厳", kana: "",
       role: "山本医院 院長",
-      photo: "img/teacher-t12.jpg", license: "医師", career: "", message: "", check: "ふりがな・もう1つの所属の正式名を確認中" },
+      photo: "img/teacher-t12.jpg", check: "" },
     { id: "t13", name: "曲 敏彰", kana: "まがり としあき",
       role: "株式会社結の樹 地域福祉推進室 室長",
-      photo: "img/teacher-t13.jpg", license: "介護福祉士", career: "", message: "", check: "" }
+      photo: "img/teacher-t13.jpg", check: "" }
   ],
 
   /* 「まずは、見てみる」に並べるサンプル（この順に並ぶ）。
