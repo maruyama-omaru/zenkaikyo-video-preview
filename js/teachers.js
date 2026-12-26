@@ -1,6 +1,7 @@
 /* 動画で学ぼう！法定研修 ― 講師紹介のページ
    講師（data/videos.js の lecturers）ごとに、写真・肩書き・名前と、
-   担当している動画（videos の lecturer で自動で集める）を並べる。 */
+   担当している動画（videos の lecturer で自動で集める）を並べる。
+   資格・経歴・ひとことの欄は置かない（2026-12-21 協会の確認）。 */
 (function () {
   "use strict";
   var D = window.ZV_DATA;
@@ -47,6 +48,7 @@
         '<p class="tcard__role">' + roleHtml(t.role) + "</p>" +
         '<h2 class="tcard__name">' + field(t.name, "講師名（確認中）") + "</h2>" +
         (t.kana ? '<p class="tcard__kana">' + esc(t.kana) + "</p>" : "") +
+        (t.check ? '<p class="tcard__check tbd">' + esc(t.check) + "</p>" : "") +
         '<h3 class="tcard__h">担当している動画<small>' + mine.length + "本</small></h3>" +
         (mine.length ? vlist(mine) : '<p class="tbd">確認中</p>') +
       "</div>" +
