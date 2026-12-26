@@ -132,7 +132,7 @@ window.ZV_DATA = {
     { sample: "j4o-AwV-Xd0", img: "img/sample-harass.jpg" },
     { sample: "Bs55S1BHfUc", img: "img/sample-seishin.jpg" },
     { sample: "-PQARpTcI64", img: "img/sample-kosoku1.jpg" },
-    { sample: "98xXJgRKjhQ", img: "img/sample-ninchi.jpg" },
+    { sample: "98xXJgRKjhQ", img: "img/sample-ninchi-v2.jpg" },
     { sample: "UcYJ7ecy8Lc", img: "img/sample-rinri.jpg" }
   ],
 
